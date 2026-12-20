@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Resume Editor · Md. Minhazur Rahman Mahim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ui:#F3F5F7;--card:#fff;--ink:#17202A;--mute:#5E6B78;--rule:#D9DFE5;--brand:#0F4C75;--brand2:#E8F1F7;--danger:#B42318;--ok:#17714A;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--ui);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,'Segoe UI','Noto Sans Bengali','Nirmala UI',sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100%}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#fff;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.top h1{font-size:16px;font-weight:700;margin-right:auto;white-space:nowrap}
+.top h1 small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+#st{font-size:12px;color:var(--ok);min-width:70px;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--brand2)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{filter:brightness(1.12)}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.btn.dng{color:var(--danger)}
+.tabs{display:none;gap:0;width:100%}
+.tabs button{flex:1;min-height:38px;border:1px solid var(--rule);font-weight:600;background:#fff}
+.tabs button:first-child{border-radius:8px 0 0 8px}.tabs button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.main{flex:1;display:flex;min-height:0}
+#editor{width:470px;max-width:100%;overflow-y:auto;padding:12px;border-right:1px solid var(--rule);background:var(--ui)}
+#view{flex:1;overflow:auto;background:#7A8691;padding:18px 12px 40px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);margin-bottom:10px}
+.card>.ch{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700;cursor:pointer;user-select:none}
+.card>.ch .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card>.ch .cnt{font-size:12px;font-weight:600;color:var(--mute);background:var(--ui);border-radius:99px;padding:1px 8px}
+.card>.ch .chev{transition:transform .15s;color:var(--mute)}
+.card.open>.ch .chev{transform:rotate(90deg)}
+.card>.cb{display:none;padding:4px 12px 12px;border-top:1px solid var(--rule)}
+.card.open>.cb{display:block}
+.card.off>.ch .tt{opacity:.45;text-decoration:line-through}
+.mv{display:flex;gap:2px}
+.mv button{width:28px;height:28px;border-radius:6px;border:1px solid var(--rule);font-size:12px;background:#fff;color:var(--mute)}
+.mv button:hover{background:var(--brand2)}
+.mv button.x:hover{color:var(--danger)}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:9px}
+label.f input,label.f textarea,label.f select,.inp{display:block;width:100%;margin-top:3px;padding:8px 10px;background:#fff;border:1px solid var(--rule);border-radius:7px;font-weight:400;font-size:14.5px;color:var(--ink)}
+textarea{resize:vertical;line-height:1.5;min-height:70px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.sw{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:var(--brand)}
+.item{border:1px solid var(--rule);border-radius:8px;margin-top:8px;background:#FBFCFD}
+.item>.ih{display:flex;align-items:center;gap:8px;padding:7px 8px;cursor:pointer}
+.item>.ih .ititle{flex:1;min-width:0;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item>.ib{display:none;padding:0 10px 10px;border-top:1px solid var(--rule)}
+.item.open>.ib{display:block}
+.item.off .ititle{opacity:.45;text-decoration:line-through}
+.rolerow{display:grid;grid-template-columns:1.5fr 1fr auto;gap:6px;align-items:end;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--rule);background:#fff;font-size:13px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule)}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.row2{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumb{width:64px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--rule);background:#fff}
+.thumb.sig{width:120px;height:44px;object-fit:contain;background:repeating-conic-gradient(#f0f0f0 0 25%,#fff 0 50%) 0 0/10px 10px}
+.note{font-size:12.5px;color:var(--mute);margin-top:6px}
+.banner{background:#FFF8E5;border:1px solid #F0D58A;border-radius:var(--r);padding:12px;margin-bottom:10px;font-size:13.5px}
+.banner b{display:block;margin-bottom:4px}
+.addbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.menu{position:absolute;right:12px;top:54px;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 28px #0003;padding:6px;z-index:30;min-width:230px}
+.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:7px;font-size:14px}
+.menu button:hover{background:var(--brand2)}
+.menu hr{border:0;border-top:1px solid var(--rule);margin:4px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17202A;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;max-width:90vw}
+.modal{position:fixed;inset:0;background:#0007;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal>div{background:#fff;border-radius:12px;max-width:560px;max-height:88vh;overflow:auto;padding:18px 20px}
+.modal h2{font-size:17px;margin-bottom:8px}.modal li{margin:6px 0 6px 18px}.modal p{margin:8px 0}
+
+/* ======== RESUME (shared by preview, measuring and print) ======== */
+.rs{--acc:#0F4C75;--ink:#1B2430;--mute:#5B6773;--fs:1;--pt:14mm;--ps:15mm;--pb:17mm;
+ font-family:Inter,'Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif;font-size:calc(9.4pt*var(--fs));line-height:1.4;color:var(--ink);font-variant-ligatures:common-ligatures}
+.rs a{color:inherit;text-decoration:none}
+.rs b,.rs .b{font-weight:600}
+.rs .m{color:var(--mute)}
+.rs .rh{display:flex;justify-content:space-between;gap:6mm;align-items:flex-start;padding-bottom:1.5mm}
+.rs .rh-l{flex:1;min-width:0}
+.rs h1{font-size:2.55em;line-height:1.12;font-weight:700;color:var(--acc);letter-spacing:-.01em}
+.rs .hl{font-weight:600;font-size:1.07em;margin:1.2mm 0 2.6mm}
+.rs .ct{display:grid;grid-template-columns:1fr;gap:.8mm 6mm;font-size:.95em}
+.rs .ct.two{grid-template-columns:1fr 1fr}
+.rs .ct>div{display:flex;gap:1.8mm;min-width:0}
+.rs .ct .l{color:var(--mute);font-weight:600;flex:none;min-width:14mm}
+.rs .ct .v{min-width:0;overflow-wrap:anywhere}
+.rs .ph{width:31mm;height:38.5mm;object-fit:cover;border-radius:1.6mm;flex:none}
+.rs .st{padding-top:4.4mm}
+.rs .st>div{border-bottom:.7pt solid var(--acc);padding-bottom:.9mm;color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:1.04em}
+.rs .tx{padding-top:1.8mm}
+.rs .it{padding-top:1.7mm}
+.rs .row{display:flex;justify-content:space-between;gap:4mm;align-items:baseline}
+.rs .row .l{min-width:0}
+.rs .row .d{white-space:nowrap;color:var(--mute);font-size:.96em;flex:none}
+.rs .r2{padding-left:2.4mm}
+.rs .sub{color:var(--mute);font-size:.93em}
+.rs .sep{color:var(--mute);padding:0 .3em}
+.rs .wi{padding-top:1.3mm}
+.rs .wi .t{font-weight:600;font-size:.97em}
+.rs .wi .sub i{color:var(--acc);font-style:italic}
+.rs .kv{display:grid;grid-template-columns:33mm 1fr;gap:3mm;padding-top:1.1mm}
+.rs .kv .k{color:var(--mute);font-weight:600}
+.rs .refs{display:grid;grid-template-columns:1fr 1fr;gap:5mm;padding-top:1.8mm}
+.rs .ref .n{font-weight:600}
+.rs .ref div{font-size:.95em}
+.rs .decl{padding-top:6mm}
+.rs .decl .q{font-style:italic;color:var(--mute);font-size:.96em}
+.rs .decl .sig{height:11mm;display:block;margin:2.2mm 0 .4mm}
+.page{width:210mm;height:297mm;position:relative;background:#fff;overflow:hidden;box-shadow:0 2px 14px #0005;margin:0 0 14px}
+.page .pb{padding:var(--pt) var(--ps) 0}
+.page .pf{position:absolute;left:var(--ps);right:var(--ps);bottom:7mm;display:flex;justify-content:space-between;border-top:.5pt solid #CBD3DB;padding-top:1.6mm;font-size:7.6pt;color:#697582}
+#sc-outer{margin:0 auto;position:relative}
+#pages{transform-origin:top left;width:210mm}
+#measure{position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none}
+#probe{position:fixed;left:-9999px;top:0;width:210mm;height:297mm;visibility:hidden}
+
+@media (max-width:900px){
+ .tabs{display:flex}
+ .main{display:block;position:relative}
+ #editor{width:100%;border-right:0;height:100%}
+ #view{height:100%}
+ body[data-tab=edit] #view{display:none}
+ body[data-tab=view] #editor{display:none}
+ .main{height:calc(100% - 0px)}
+ .top h1 small{display:none}
+}
+@page{size:A4;margin:0}
+@media print{
+ html,body,.app,.main{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}
+ .top,#editor,.toast,.modal,.menu{display:none!important}
+ #view{display:block!important;padding:0!important;overflow:visible!important;background:#fff!important}
+ #sc-outer{width:auto!important;height:auto!important;margin:0!important}
+ #pages{transform:none!important}
+ .page{box-shadow:none!important;margin:0!important;break-after:page;page-break-after:always}
+ .page:last-child{break-after:auto;page-break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-tab="edit">
+<div class="app">
+  <header class="top">
+    <h1>Resume Editor<small>Md. Minhazur Rahman Mahim</small></h1>
+    <span id="st"></span>
+    <button class="btn" id="b-word" title="Download as Word (.docx)">⬇ Word</button>
+    <button class="btn pri" id="b-pdf" title="Download as PDF">⬇ PDF</button>
+    <button class="btn" id="b-more" aria-haspopup="true">⋯</button>
+    <div class="tabs" id="tabs"><button data-t="edit" aria-pressed="true">✎ Edit</button><button data-t="view" aria-pressed="false">👁 Preview</button></div>
+  </header>
+  <div class="main">
+    <div id="editor"></div>
+    <div id="view"><div id="sc-outer"><div id="pages"></div></div></div>
+  </div>
+</div>
+<div class="menu" id="menu" hidden>
+  <button data-m="export">⬆ Export my data (.json backup)</button>
+  <button data-m="import">⬇ Import data file (.json)</button>
+  <hr>
+  <button data-m="help">❓ Help &amp; tips</button>
+  <button data-m="reset" style="color:#B42318">↺ Reset everything to default</button>
+</div>
+<input type="file" id="f-import" accept="application/json,.json" hidden>
+<input type="file" id="f-photo" accept="image/*" hidden>
+<input type="file" id="f-sign" accept="image/*" hidden>
+<div id="measure" class="rs"></div>
+<div id="probe"></div>
+
+<script>
+/* Word (.docx) generator – works in the browser (global `docx`) and in Node (require('docx')). */
+function buildDocx(data, D, opts) {
+  opts = opts || {};
+  var S = data.settings || {};
+  var ACC = (S.accent || '#0F4C75').replace('#', '');
+  var INK = '1B2430', MUTE = '5B6773';
+  var W = 11906, H = 16838;
+  var mm = function (v) { return Math.round(v * 56.6929); };
+  var M = { tight: [10, 12], normal: [14, 15], roomy: [18, 18] }[S.margin || 'normal'];
+  var mTop = mm(M[0]), mSide = mm(M[1]), mBot = mm(M[0] + 2);
+  var CW = W - 2 * mSide;
+  var fs = S.fontScale || 1;
+  var pt = function (n) { return Math.round(n * fs * 2); };
+  var FONT = { ascii: 'Calibri', hAnsi: 'Calibri', cs: 'Nirmala UI', eastAsia: 'Nirmala UI' };
+
+  function run(text, o) {
+    o = o || {};
+    return new D.TextRun({ text: text, font: FONT, size: pt(o.size || 10), bold: !!o.bold, italics: !!o.italics,
+      color: o.color || INK, allCaps: !!o.caps, characterSpacing: o.spacing });
+  }
+  function para(children, o) {
+    o = o || {};
+    return new D.Paragraph({ children: children, spacing: { before: o.before || 0, after: o.after == null ? 0 : o.after, line: o.line || 252, lineRule: D.LineRuleType.AUTO },
+      tabStops: o.tabs, indent: o.indent, keepNext: !!o.keepNext, keepLines: true, alignment: o.align, border: o.border });
+  }
+  var RT = [{ type: D.TabStopType.RIGHT, position: CW }];
+
+  function dataUrlBytes(u) {
+    if (!u) return null;
+    var b = atob(u.split(',')[1]), a = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return a;
+  }
+  function imgType(u) { return /image\/png/.test(u) ? 'png' : 'jpg'; }
+  function image(u, w, h) {
+    return new D.ImageRun({ data: dataUrlBytes(u), type: imgType(u), transformation: { width: w, height: h } });
+  }
+  function nonEmpty() { for (var i = 0; i < arguments.length; i++) if (arguments[i] && String(arguments[i]).trim()) return true; return false; }
+  function link(text, url, o) {
+    return new D.ExternalHyperlink({ link: url, children: [run(text, Object.assign({ color: o.color || INK }, o))] });
+  }
+
+  var kids = [];
+
+  /* ---------- header ---------- */
+  var P = data.profile || {};
+  var contacts = (data.contacts || []).filter(function (c) { return c.show && c.value; });
+  var left = [];
+  left.push(para([run(P.name || '', { size: 24, bold: true, color: ACC })], { after: 20, line: 264 }));
+  if (P.headline) left.push(para([run(P.headline, { size: 10.5, bold: true, color: INK })], { after: 100 }));
+  contacts.forEach(function (c) {
+    var val = c.href && opts.links !== false ? link(c.value, c.href, { size: 9.5 }) : run(c.value, { size: 9.5 });
+    left.push(para([run(c.label + ':  ', { size: 9.5, bold: true, color: MUTE }), val], { after: 20, tabs: [{ type: D.TabStopType.LEFT, position: 1500 }] }));
+  });
+  var nb = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+  var NOB = { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
+  var showPhoto = S.showPhoto !== false && P.photo;
+  var PW = 1700;
+  var cells = [new D.TableCell({ children: left, width: { size: showPhoto ? CW - PW : CW, type: D.WidthType.DXA }, borders: NOB, verticalAlign: D.VerticalAlign.TOP })];
+  if (showPhoto) {
+    cells.push(new D.TableCell({
+      children: [new D.Paragraph({ alignment: D.AlignmentType.RIGHT, children: [image(P.photo, 104, 128)] })],
+      width: { size: PW, type: D.WidthType.DXA }, borders: NOB, verticalAlign: D.VerticalAlign.TOP
+    }));
+  }
+  kids.push(new D.Table({ width: { size: CW, type: D.WidthType.DXA }, columnWidths: showPhoto ? [CW - PW, PW] : [CW], borders: NOB,
+    rows: [new D.TableRow({ children: cells })] }));
+
+  /* ---------- helpers ---------- */
+  function heading(t) {
+    return para([run(t, { size: 10.5, bold: true, color: ACC, caps: true, spacing: 20 })], {
+      before: 200, after: 80, keepNext: true,
+      border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: ACC, space: 2 } }
+    });
+  }
+  var visItems = function (s) { return (s.items || []).filter(function (it) { return it.show !== false; }); };
+
+  function entryBlocks(s, it) {
+    var out = [];
+    var roles = (it.roles || []).filter(function (r) { return nonEmpty(r.title, r.date); });
+    var role1 = s.emph === 'role';
+    if (roles.length <= 1) {
+      var r = roles[0] || { title: '', date: '' };
+      var a = role1 ? r.title : it.org, b = role1 ? it.org : r.title;
+      var ch = [];
+      if (a) ch.push(run(a, { bold: true, size: 10 }));
+      if (a && b) ch.push(run('  —  ', { color: MUTE }));
+      if (b) ch.push(run(b, { color: role1 ? MUTE : INK }));
+      if (r.date) { ch.push(new D.TextRun({ text: '\t', font: FONT })); ch.push(run(r.date, { color: MUTE, size: 9.5 })); }
+      out.push(para(ch, { before: 70, tabs: RT, keepNext: !!(it.place || it.desc) }));
+    } else {
+      out.push(para([run(it.org, { bold: true })], { before: 70, keepNext: true }));
+      roles.forEach(function (r, i) {
+        out.push(para([run(r.title), new D.TextRun({ text: '\t', font: FONT }), run(r.date, { color: MUTE, size: 9.5 })],
+          { tabs: RT, indent: { left: 200 }, keepNext: i < roles.length - 1 || !!(it.place || it.desc) }));
+      });
+    }
+    if (it.place && s.emph !== 'role') out.push(para([run(it.place, { size: 9, color: MUTE })], { keepNext: !!it.desc }));
+    if (it.desc) out.push(para([run(it.desc, { size: 9, color: MUTE })]));
+    return out;
+  }
+
+  function writingBlocks(s, it) {
+    var mode = S.titles || 'both';
+    var main = mode === 'en' ? (it.en || it.bn) : (it.bn || it.en);
+    var sub = mode === 'both' && it.bn && it.en ? it.en : '';
+    var t = (it.link && opts.links !== false) ? link(main, it.link, { bold: true, size: 9.5 }) : run(main, { bold: true, size: 9.5 });
+    var out = [para([t, new D.TextRun({ text: '\t', font: FONT }), run(it.date || '', { color: MUTE, size: 9 })], { before: 50, tabs: RT, keepNext: true })];
+    var ch = [];
+    if (sub) { ch.push(run(sub, { size: 9, color: MUTE })); if (it.paper) ch.push(run('  ·  ', { size: 9, color: MUTE })); }
+    if (it.paper) ch.push(run(it.paper, { size: 9, italics: true, color: ACC }));
+    out.push(para(ch));
+    return out;
+  }
+
+  function kvBlocks(it) {
+    return [para([run(it.label, { bold: true, color: MUTE, size: 9.5 }), new D.TextRun({ text: '\t', font: FONT }), run(it.value, { size: 9.5 })],
+      { before: 40, tabs: [{ type: D.TabStopType.LEFT, position: 2300 }], indent: { left: 2300, hanging: 2300 } })];
+  }
+
+  function refCell(r, w) {
+    var ch = [para([run(r.name, { bold: true })], { before: 60 })];
+    if (r.role) ch.push(para([run(r.role, { size: 9, color: MUTE })]));
+    if (r.org) ch.push(para([run(r.org, { size: 9, color: MUTE })]));
+    if (r.email) ch.push(para([run('Email: ', { size: 9, bold: true, color: MUTE }), run(r.email, { size: 9 })]));
+    if (r.phone) ch.push(para([run('Phone: ', { size: 9, bold: true, color: MUTE }), run(r.phone, { size: 9 })]));
+    return new D.TableCell({ children: ch, width: { size: w, type: D.WidthType.DXA }, borders: NOB });
+  }
+
+  /* ---------- sections ---------- */
+  (data.sections || []).forEach(function (s) {
+    if (!s.show) return;
+    if (s.type === 'text') {
+      if (!nonEmpty(s.text)) return;
+      kids.push(heading(s.title));
+      String(s.text).split(/\n+/).forEach(function (p) { kids.push(para([run(p, { size: 10 })], { before: 30, after: 30, line: 264, align: D.AlignmentType.JUSTIFIED })); });
+      return;
+    }
+    var items = visItems(s).filter(function (it) {
+      if (s.type === 'entries') return nonEmpty(it.org, it.desc) || (it.roles || []).some(function (r) { return nonEmpty(r.title, r.date); });
+      if (s.type === 'kv') return nonEmpty(it.value);
+      if (s.type === 'writing') return nonEmpty(it.bn, it.en);
+      if (s.type === 'refs') return nonEmpty(it.name);
+      return true;
+    });
+    if (!items.length) return;
+    kids.push(heading(s.title + (s.type === 'writing' ? ' (' + items.length + ')' : '')));
+    if (s.type === 'refs') {
+      var half = Math.floor(CW / 2), rows = [];
+      for (var i = 0; i < items.length; i += 2) {
+        var c = [refCell(items[i], half)];
+        c.push(items[i + 1] ? refCell(items[i + 1], half) : new D.TableCell({ children: [para([])], width: { size: half, type: D.WidthType.DXA }, borders: NOB }));
+        rows.push(new D.TableRow({ children: c, cantSplit: true }));
+      }
+      kids.push(new D.Table({ width: { size: CW, type: D.WidthType.DXA }, columnWidths: [half, half], borders: NOB, rows: rows }));
+      return;
+    }
+    items.forEach(function (it) {
+      var blocks = s.type === 'entries' ? entryBlocks(s, it) : s.type === 'writing' ? writingBlocks(s, it) : kvBlocks(it);
+      blocks.forEach(function (b) { kids.push(b); });
+    });
+  });
+
+  /* ---------- declaration & signature ---------- */
+  if (S.showDeclaration !== false) {
+    var dateTxt = S.declDate === 'auto' || !S.declDate ? (opts.today || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })) : S.declDate;
+    if (S.declDate === 'none') dateTxt = '';
+    if (S.declaration) kids.push(para([run(S.declaration, { size: 9.5, italics: true, color: MUTE })], { before: 260, after: 60, keepNext: true }));
+    if (dateTxt) kids.push(para([run('Date: ' + dateTxt, { size: 9.5, color: MUTE })], { keepNext: true }));
+    if (S.showSignature !== false && P.signature) kids.push(para([image(P.signature, 140, 34)], { before: 80, keepNext: true }));
+    kids.push(para([run(P.name || '', { bold: true })], { before: P.signature && S.showSignature !== false ? 0 : 300 }));
+  }
+
+  var footer = new D.Footer({ children: [new D.Paragraph({
+    tabStops: RT,
+    border: { top: { style: D.BorderStyle.SINGLE, size: 4, color: 'C9D1D9', space: 4 } },
+    style: 'Foot',
+    children: [new D.TextRun((P.name || '') + '  ·  Resume'), new D.TextRun('\t'),
+      new D.TextRun({ children: ['Page ', D.PageNumber.CURRENT, ' of ', D.PageNumber.TOTAL_PAGES] })]
+  })] });
+
+  return new D.Document({
+    creator: P.name || '', title: (P.name || '') + ' – Resume',
+    styles: { default: { document: { run: { font: FONT, size: pt(10), color: INK } } },
+      paragraphStyles: [{ id: 'Foot', name: 'Foot', basedOn: 'Normal', run: { font: FONT, size: 16, color: MUTE } }] },
+    sections: [{
+      properties: { page: { size: { width: W, height: H }, margin: { top: mTop, bottom: mBot, left: mSide, right: mSide, footer: mm(7) } } },
+      footers: S.footer === false ? undefined : { default: footer },
+      children: kids
+    }]
+  });
+}
+if (typeof module !== 'undefined') module.exports = buildDocx;
+
+</script>
+<script>
+(function () {
+'use strict';
+var DEFAULT = {"v": 1, "settings": {"accent": "#0F4C75", "fontScale": 1.0, "margin": "normal", "titles": "both", "showPhoto": true, "showSignature": true, "footer": true, "level": 3, "declaration": "I hereby declare that the information given above is true and correct to the best of my knowledge.", "declDate": "auto", "showDeclaration": true, "fileName": "Md_Minhazur_Rahman_Mahim_Resume"}, "profile": {"name": "Md. Minhazur Rahman Mahim", "headline": "Journalist · Biomedical Engineering Student · Columnist · Presentation & Banner Designer", "photo": null, "signature": null}, "contacts": [{"id": "c1", "label": "Phone", "value": "", "href": "", "show": false}, {"id": "c2", "label": "Email", "value": "mdminhazur44rahman@gmail.com", "href": "mailto:mdminhazur44rahman@gmail.com", "show": true}, {"id": "c3", "label": "Address", "value": "", "href": "", "show": false}, {"id": "c4", "label": "LinkedIn", "value": "linkedin.com/in/mdminhazur44rahman", "href": "https://linkedin.com/in/mdminhazur44rahman", "show": true}, {"id": "c5", "label": "Portfolio", "value": "minhazurrahmanmahim.github.io", "href": "https://minhazurrahmanmahim.github.io", "show": true}, {"id": "c6", "label": "Facebook", "value": "facebook.com/mdminhazur44rahman", "href": "https://facebook.com/mdminhazur44rahman", "show": true}, {"id": "c7", "label": "Instagram", "value": "instagram.com/mdminhazurrahmanmahim", "href": "https://instagram.com/mdminhazurrahmanmahim", "show": false}, {"id": "c8", "label": "Old portfolio", "value": "sites.google.com/view/md-minhazur-rahman-mahim", "href": "https://sites.google.com/view/md-minhazur-rahman-mahim", "show": false}], "sections": [{"id": "summary", "type": "text", "title": "Professional Summary", "show": true, "tier": 1, "emph": "org", "text": "Biomedical Engineering undergraduate at Islamic University, Kushtia, and active campus journalist with a strong record in science communication, community service and youth leadership. Currently Islamic University correspondent for Daily Amader Shomoy, Daily Agrajatra Pratidin, The Daily Aajker Probhat, Sun News 24x7 and Noya Songbad, General Secretary of Pathakbondhu (IU Unit) and IT Secretary of Biomed Innovates. Author of 40 published articles and special reports in 14 newspapers, including Prothom Alo, Daily Ittefaq and Daily Kaler Kantho, on education, campus governance, health, environment and society. Eager to apply engineering knowledge, analytical thinking and clear communication to healthcare innovation and public-interest work."}, {"id": "education", "type": "entries", "title": "Education", "show": true, "tier": 1, "emph": "role", "items": [{"id": "i26", "org": "Islamic University, Kushtia, Bangladesh", "place": "", "roles": [{"title": "B.Sc. (Engg.) in Biomedical Engineering", "date": "Aug 2023 – Present"}], "desc": "Faculty of Engineering and Technology · 6th Batch (Session 2022–23)", "tier": 1, "show": true}, {"id": "i27", "org": "Government Bangla College, Dhaka", "place": "", "roles": [{"title": "Higher Secondary Certificate (HSC) – Science", "date": "Class of 2022"}], "desc": "GPA 4.50 / 5.00", "tier": 1, "show": true}, {"id": "i28", "org": "Tongi Pilot High School, Gazipur", "place": "", "roles": [{"title": "Secondary School Certificate (SSC) – Science", "date": "Class of 2020"}], "desc": "GPA 5.00 / 5.00", "tier": 1, "show": true}]}, {"id": "journalism", "type": "entries", "title": "Journalism & Media Experience", "show": true, "tier": 1, "emph": "org", "items": [{"id": "i1", "org": "Daily Amader Shomoy", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "Aug 2026 – Present"}], "desc": "", "tier": 1, "show": true}, {"id": "i2", "org": "Daily Agrajatra Pratidin", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "Jan 2026 – Present"}], "desc": "", "tier": 1, "show": true}, {"id": "i3", "org": "The Daily Aajker Probhat", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "Dec 2025 – Present"}], "desc": "", "tier": 1, "show": true}, {"id": "i4", "org": "Sun News 24x7", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "Jan 2026 – Present"}], "desc": "", "tier": 1, "show": true}, {"id": "i5", "org": "Noya Songbad", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "Jun 2025 – Present"}], "desc": "", "tier": 1, "show": true}, {"id": "i6", "org": "Islamic University Reporters Unity (IURU)", "place": "", "roles": [{"title": "Executive Member", "date": "Apr 2026 – Present"}, {"title": "Associate Member", "date": "Sep 2025 – Apr 2026"}], "desc": "", "tier": 1, "show": true}, {"id": "i7", "org": "BMF Television", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "Jul 2025 – Jun 2026"}], "desc": "", "tier": 2, "show": true}, {"id": "i8", "org": "Daily Desherkotha", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "May 2025 – May 2026"}], "desc": "", "tier": 2, "show": true}, {"id": "i9", "org": "Islamic University Journalists’ Forum", "place": "", "roles": [{"title": "Associate Member", "date": "Jan 2025 – Sep 2025"}], "desc": "", "tier": 2, "show": true}, {"id": "i10", "org": "Daily Rupalidesh", "place": "", "roles": [{"title": "Islamic University Correspondent", "date": "Jan 2025 – May 2025"}], "desc": "", "tier": 2, "show": true}, {"id": "i11", "org": "SEAN Publication", "place": "", "roles": [{"title": "Islamic University Campus Ambassador", "date": "Oct 2024 – Jan 2025"}], "desc": "", "tier": 3, "show": true}]}, {"id": "leadership", "type": "entries", "title": "Leadership & Organizational Roles", "show": true, "tier": 1, "emph": "org", "items": [{"id": "i12", "org": "Pathakbondhu, Islamic University Unit", "place": "", "roles": [{"title": "General Secretary", "date": "Jul 2026 – Present"}, {"title": "Organizing Secretary", "date": "Dec 2024 – Jun 2026"}], "desc": "", "tier": 1, "show": true}, {"id": "i13", "org": "Biomed Innovates (Dept. of Biomedical Engineering, IU)", "place": "", "roles": [{"title": "IT Secretary", "date": "Jan 2026 – Present"}, {"title": "Publicity Secretary", "date": "Feb 2025 – Jan 2026"}], "desc": "", "tier": 1, "show": true}, {"id": "i14", "org": "IEEE Islamic University Student Branch", "place": "", "roles": [{"title": "Publication Coordinator, EMBS", "date": "Sep 2025 – Sep 2026"}, {"title": "Member", "date": "Jan 2025 – Jan 2026"}], "desc": "", "tier": 2, "show": true}, {"id": "i15", "org": "Swapnabitan, Islamic University Unit", "place": "", "roles": [{"title": "Co-Information, Communication & Technology Secretary", "date": "May 2025 – Nov 2025"}], "desc": "", "tier": 2, "show": true}, {"id": "i16", "org": "Youth Gracious Human", "place": "", "roles": [{"title": "President", "date": "Feb 2023 – Jul 2023"}, {"title": "Finance & Office Secretary", "date": "Nov 2021 – Feb 2023"}], "desc": "", "tier": 2, "show": true}, {"id": "i17", "org": "বিপদের সঙ্গী সংগঠন (Bipoder Sangi Sangathan)", "place": "", "roles": [{"title": "Vice President", "date": "Dec 2022 – Dec 2023"}, {"title": "Publicity Editor", "date": "Nov 2019 – Dec 2022"}], "desc": "", "tier": 2, "show": true}]}, {"id": "volunteer", "type": "entries", "title": "Volunteering & Social Work", "show": true, "tier": 2, "emph": "org", "items": [{"id": "i18", "org": "Bangladesh Red Crescent Society (BDRCS)", "place": "Govt. Bangla College Team, Dhaka City Red Crescent Unit", "roles": [{"title": "RCY Volunteer", "date": "Feb 2022 – Oct 2023"}], "desc": "", "tier": 2, "show": true}]}, {"id": "memberships", "type": "entries", "title": "Memberships & Societies", "show": true, "tier": 3, "emph": "org", "items": [{"id": "i19", "org": "Islamic University Science Club (IUSC)", "place": "", "roles": [{"title": "General Member", "date": "Nov 2023 – Nov 2026"}], "desc": "", "tier": 3, "show": true}, {"id": "i20", "org": "Islamic University Debating Society (IUDS)", "place": "", "roles": [{"title": "General Member", "date": "Nov 2023 – Nov 2024"}], "desc": "", "tier": 3, "show": true}, {"id": "i21", "org": "Zia Hall Debating Society (ZHDS)", "place": "", "roles": [{"title": "Associate Member", "date": "Dec 2023 – Dec 2024"}], "desc": "", "tier": 3, "show": true}, {"id": "i22", "org": "Shahid Anas Hall Debating Society", "place": "", "roles": [{"title": "General Member", "date": "Feb 2024 – Feb 2025"}], "desc": "", "tier": 3, "show": true}, {"id": "i23", "org": "Bangladesh Torun Column Lekhok Forum, IU Unit", "place": "", "roles": [{"title": "Member", "date": "Jun 2024 – Jul 2025"}, {"title": "Associate Member", "date": "Oct 2023 – Jun 2024"}], "desc": "", "tier": 3, "show": true}, {"id": "i24", "org": "Consumer Youth Bangladesh, IU Unit", "place": "", "roles": [{"title": "General Member", "date": "Dec 2024 – Aug 2025"}], "desc": "", "tier": 3, "show": true}, {"id": "i25", "org": "Green Voice, IU Unit", "place": "", "roles": [{"title": "General Member", "date": "Dec 2023 – Jan 2025"}], "desc": "", "tier": 3, "show": true}]}, {"id": "reports", "type": "writing", "title": "Special Reports", "show": true, "tier": 2, "emph": "org", "items": [{"id": "w49", "paper": "Daily Agrajatra Pratidin", "bn": "প্রতিষ্ঠার ছয় বছরেও চালু হয়নি ইবির ডিজিটাল লাইব্রেরি, এখন অস্তিত্বই নেই", "en": "IU’s Digital Library Never Launched in Six Years, Now No Longer Exists", "date": "07 Dec 2026", "link": "https://www.agrajatrapratidin.com/education/news/31599", "tier": 2, "show": true}, {"id": "w50", "paper": "Daily Amader Shomoy", "bn": "ইবির ৬৬ শতাংশ শিক্ষার্থী নিয়মিত নাস্তা করেন না", "en": "66 percent of students at IU do not eat breakfast regularly", "date": "02 Nov 2026", "link": "https://epaper.dainikamadershomoy.com/2026/11/02/page-12", "tier": 2, "show": true}, {"id": "w51", "paper": "Daily Amader Shomoy", "bn": "সুযোগ সুবিধার সংকটে ইবিতে কমছে বিদেশি শিক্ষার্থী", "en": "Foreign Student Enrollment Declines at IU Amid Lack of Adequate Facilities", "date": "14 Oct 2026", "link": "https://epaper.dainikamadershomoy.com/2026/10/14/page-03", "tier": 2, "show": true}, {"id": "w52", "paper": "Daily Amader Shomoy", "bn": "জাতীয় গ্রিডে বিদ্যুৎ সরবরাহ করছে ইসলামী বিশ্ববিদ্যালয়", "en": "IU Supplying Electricity to the National Grid", "date": "05 May 2026", "link": "https://epaper.dainikamadershomoy.com/2026/05/05/page-02", "tier": 2, "show": true}, {"id": "w53", "paper": "Daily Amader Shomoy", "bn": "উত্তপ্ত গরমে ইবি ক্যাম্পাসের আনসার সদস্যদের মানবেতর জীবন", "en": "Inhuman Life of Ansar Members on IU Campus in Scorching Heat", "date": "21 Apr 2026", "link": "https://epaper.dainikamadershomoy.com/view/2026/04/21/07/07_102", "tier": 2, "show": true}, {"id": "w54", "paper": "Daily Agrajatra Pratidin", "bn": "ইসলামী বিশ্ববিদ্যালয়ে ক্ষুদ্র নৃগোষ্ঠীদের জীবন ও প্রত্যাশা", "en": "Life and Aspirations of Indigenous Communities at IU", "date": "24 Feb 2026", "link": "https://epaper.agrajatrapratidin.com/2026-02-24/edition-147/8/map_147_1123_2qxpnfjcx/", "tier": 2, "show": true}, {"id": "w55", "paper": "Daily Agrajatra Pratidin", "bn": "ক্যাম্পাসে নিরব সংগ্রাম: তিন দশকের বেশি সময় ধরে বিশ্বজিত", "en": "Silent Struggle on Campus: Biswajit for Over Three Decades", "date": "11 Feb 2026", "link": "https://epaper.agrajatrapratidin.com/2026-02-11/edition-133/2/", "tier": 2, "show": true}, {"id": "w56", "paper": "Daily Amader Shomoy", "bn": "ইসলামী বিশ্ববিদ্যালয়ের ক্যাম্পাস অনিরাপদ: সীমানাপ্রাচীর ও প্রহরী সঙ্কট", "en": "IU Campus Unsafe: Boundary Wall and Guard Crisis", "date": "28 Jan 2026", "link": "https://epaper.dainikamadershomoy.com/2026/01/28/page-06", "tier": 2, "show": true}, {"id": "w57", "paper": "Daily Agrajatra Pratidin", "bn": "ইবিতে ৯ মসজিদ: ক্যাম্পাসজুড়ে ইবাদতের আবহ", "en": "9 Mosques at IU: An Atmosphere of Worship Across Campus", "date": "28 Dec 2025", "link": "https://www.agrajatrapratidin.com/education/news/12928", "tier": 2, "show": true}, {"id": "w58", "paper": "Daily Amader Shomoy", "bn": "ইবিতে ৪৭ বছরে ৪ সমাবর্তন", "en": "Only 4 Convocations in 47 Years at IU", "date": "22 Nov 2025", "link": "https://epaper.dainikamadershomoy.com/2025/11/22/page-03", "tier": 2, "show": true}]}, {"id": "articles", "type": "writing", "title": "Published Articles & Columns", "show": true, "tier": 3, "emph": "org", "items": [{"id": "w59", "paper": "Daily Agrajatra Pratidin", "bn": "শীতের আমেজে ইবিতে পিঠার আয়োজনে জমছে আড্ডা", "en": "Pitha Festival Brings Winter Cheer to IU", "date": "10 Nov 2026", "link": "https://www.agrajatrapratidin.com/freekeek/news/29307", "tier": 3, "show": true}, {"id": "w60", "paper": "Daily Ittefaq", "bn": "মানবজীবনে টিকার গুরুত্ব", "en": "The Importance of Vaccines in Human Life", "date": "07 Nov 2024", "link": "https://epaper.ittefaq.com.bd/edition/1663/2nd-edition/page/9", "tier": 3, "show": true}, {"id": "w61", "paper": "Daily Karatoa", "bn": "পাবলিক বিশ্ববিদ্যালয়ে শিক্ষকতা", "en": "Teaching in Public Universities", "date": "04 Nov 2024", "link": "https://ekaratoa.com/epaper/edition/1591/november/page/4", "tier": 3, "show": true}, {"id": "w62", "paper": "Daily Jai Jai Din", "bn": "পশ্চাদপদ মানসিকতা পরিহার করুন", "en": "Avoid a Backward Mentality", "date": "26 Oct 2024", "link": "https://epaper.jaijaidinbd.com/?date=2024-10-26&page=6&news=06_102", "tier": 3, "show": true}, {"id": "w63", "paper": "Daily Share Biz", "bn": "বিশ্ববিদ্যালয়ে সিনিয়র-জুনিয়র সম্পর্ক যেমন হওয়া উচিত", "en": "How Senior-Junior Relationships Should Be in University", "date": "03 Jul 2024", "link": "https://www.facebook.com/mdminhazur44rahman/posts/pfbid023dUTvaKKag7yJfTkgJ1TdyiqjosWU6nbJQMRuh9LPBJmo8ECUzvcfxtVTYBSa2qXl", "tier": 3, "show": true}, {"id": "w64", "paper": "Daily Jai Jai Din", "bn": "বন্ধু নির্বাচনে হতে হবে সতর্ক", "en": "Be Careful in Choosing Friends", "date": "30 Jun 2024", "link": "https://www.facebook.com/mdminhazur44rahman/posts/pfbid035FW93rF7USQHfgPxC5p3fmAutrEDCg4SwCa8QRfJprQkqoG8nK6NDHjLPgD9uhJ4l", "tier": 3, "show": true}, {"id": "w65", "paper": "Daily Karatoa", "bn": "স্মার্ট বাংলাদেশে কিশোর গ্যাং যখন বিষফোড়া", "en": "Teen Gangs as a Festering Wound in Smart Bangladesh", "date": "16 Apr 2024", "link": "https://www.ekaratoa.com/epaper/edition/1394/april/page/4", "tier": 3, "show": true}, {"id": "w66", "paper": "Daily Khola Kagoj", "bn": "ইদ হলো ঐক্যের, ইদ হলো ভাতৃত্বের", "en": "Eid is Unity, Eid is Brotherhood", "date": "09 Apr 2024", "link": "https://www.facebook.com/photo.php?fbid=2070562339986060&set=pb.100010969419262.-2207520000&type=3", "tier": 3, "show": true}, {"id": "w67", "paper": "Daily Ittefaq", "bn": "শিক্ষার্থীদের ঝরে পড়া রোধ করতে হবে", "en": "Dropout Among Students Must Be Prevented", "date": "08 Apr 2024", "link": "https://epaper.ittefaq.com.bd/edition/1254/1st-edition/page/9", "tier": 3, "show": true}, {"id": "w68", "paper": "Daily Share Biz", "bn": "বাংলাদেশ যেভাবে পরিবেশ দূষণের শীর্ষে", "en": "How Bangladesh Tops Environmental Pollution", "date": "31 Mar 2024", "link": "https://www.facebook.com/photo/?fbid=2273048713070754&set=pcb.2273049493070676", "tier": 3, "show": true}, {"id": "w69", "paper": "Daily Karatoa", "bn": "তরুণদের চোখে আগামীর বাংলাদেশ", "en": "Bangladesh of Tomorrow Through the Eyes of Youth", "date": "23 Mar 2024", "link": "https://www.ekaratoa.com/epaper/edition/1376/march/page/4", "tier": 3, "show": true}, {"id": "w70", "paper": "Daily Amader Shomoy", "bn": "ইবির অগঠিত ওয়েবসাইট", "en": "IU's Unstructured Website", "date": "20 Mar 2024", "link": "https://epaper.dainikamadershomoy.com/2024/03/20/page-04", "tier": 3, "show": true}, {"id": "w71", "paper": "Daily Janakantha", "bn": "বন্ধ হোক পলিথিন, সন্ধি হোক পাটের সাথে", "en": "Ban Polythene, Reconcile with Jute", "date": "20 Mar 2024", "link": "https://www.facebook.com/photo/?fbid=2273048793070746&set=pcb.2273049493070676", "tier": 3, "show": true}, {"id": "w72", "paper": "Daily Jai Jai Din", "bn": "পরিবার পরিকল্পনা", "en": "Family Planning", "date": "28 Feb 2024", "link": "https://epaper.jaijaidinbd.com/?date=2024-02-28&page=6&news=06_104", "tier": 3, "show": true}, {"id": "w73", "paper": "Daily Kaler Kantho", "bn": "ইবির অভ্যন্তরে ভাঙ্গা রাস্তা", "en": "Broken Roads Inside IU Campus", "date": "25 Feb 2024", "link": "https://www.ekalerkantho.com/home/page/2024-02-25/6", "tier": 3, "show": true}, {"id": "w74", "paper": "Daily Ittefaq", "bn": "প্রবীণরা অবহেলার স্বীকার না হোক", "en": "The Elderly Must Not Be Neglected", "date": "25 Feb 2024", "link": "https://epaper.ittefaq.com.bd/edition/1168/1st-edition/page/9", "tier": 3, "show": true}, {"id": "w75", "paper": "Daily Jai Jai Din", "bn": "বাংলাদেশের নদী ও রেল লাইনের পাশের এলাকাগুলো বস্তি থেকে স্বস্তির হবে কবে?", "en": "When Will Areas by Rivers and Railways Become Livable?", "date": "18 Feb 2024", "link": "https://epaper.jaijaidinbd.com/?date=2024-02-18&page=6&news=06_106", "tier": 3, "show": true}, {"id": "w76", "paper": "Daily Sangbad", "bn": "শৌচাগারে মোবাইল চালানোর অপকারিতা", "en": "The Harms of Using Mobile in the Bathroom", "date": "18 Feb 2024", "link": "https://epaper.sangbad.net.bd/2024-02-18/6/%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%BE%E0%A6%A6%E0%A6%95%E0%A7%80%E0%A7%9F", "tier": 3, "show": true}, {"id": "w77", "paper": "Daily Bhorer Kagoj", "bn": "প্রতি জেলায় পাবলিক বিশ্ববিদ্যালয়", "en": "A Public University in Every District", "date": "17 Feb 2024", "link": "https://epaper.bhorerkagoj.net/city/2024/02/17/5", "tier": 3, "show": true}, {"id": "w78", "paper": "Daily Share Biz", "bn": "সমস্যায় পরিপূর্ণ ইসলামী বিশ্ববিদ্যালয়", "en": "Islamic University Full of Problems", "date": "15 Feb 2024", "link": "https://www.facebook.com/photo/?fbid=2273048989737393&set=pcb.2273049493070676", "tier": 3, "show": true}, {"id": "w79", "paper": "Daily Jai Jai Din", "bn": "বিশ্বের কোথায় ধর্ষণের শাস্তি কেমন", "en": "What Are the Punishments for Rape Around the World", "date": "13 Feb 2024", "link": "https://epaper.jaijaidinbd.com/?date=2024-02-13&page=13&news=13_104", "tier": 3, "show": true}, {"id": "w80", "paper": "Daily Ittefaq", "bn": "বন্ধু হলো জীবনের এক অমূল্য উপহার", "en": "A Friend is an Invaluable Gift of Life", "date": "02 Feb 2024", "link": "https://epaper.ittefaq.com.bd/edition/1121/1st-edition/page/8", "tier": 3, "show": true}, {"id": "w81", "paper": "Daily Bhorer Kagoj", "bn": "বন্ধ হোক পোষ্য কোটা", "en": "The Dependent Quota Must End", "date": "22 Jan 2024", "link": "https://epaper.bhorerkagoj.net/city/2024/01/22/5", "tier": 3, "show": true}, {"id": "w82", "paper": "Daily Sangram", "bn": "পাবলিকিয়ান হওয়ার যুদ্ধ", "en": "The Battle to Become a Public University Student", "date": "10 Jan 2024", "link": "https://www.facebook.com/photo/?fbid=2273049313070694&set=pcb.2273049493070676", "tier": 3, "show": true}, {"id": "w83", "paper": "Daily Sangbad", "bn": "শীতের আর্তনাদ", "en": "Winter's Cry", "date": "10 Jan 2024", "link": "https://www.facebook.com/photo/?fbid=2273049313070694&set=pcb.2273049493070676", "tier": 3, "show": true}, {"id": "w84", "paper": "Prothom Alo", "bn": "চালু হোক ইবির ক্যাফেটেরিয়া", "en": "Let IU's Cafeteria Open", "date": "09 Jan 2024", "link": "https://www.facebook.com/photo.php?fbid=2013576385684656&set=pb.100010969419262.-2207520000&type=3", "tier": 3, "show": true}, {"id": "w85", "paper": "Daily Ajkaler Khobor", "bn": "ইবির জিমনেসিয়ামে যত সমস্যা", "en": "Many Problems in IU's Gymnasium", "date": "06 Jan 2024", "link": "https://epaper.ajkalerkhobor.net/2024/01/06/4/details/4_r3_c1.jpg", "tier": 3, "show": true}, {"id": "w86", "paper": "Daily Amader Shomoy", "bn": "সমুন্নত হোক ইবির গ্রন্থাগার", "en": "Let IU's Library Be Elevated", "date": "03 Jan 2024", "link": "https://epaper.dainikamadershomoy.com/2024/01/03/page-04?fbclid=IwY2xjawNHOYJleHRuA2FlbQIxMABicmlkETFPczhjaEtUQVZyRUJnSGhsAR4RKJf4Ok63Mb_Gwl2LSI5kY3XRah7jW4iiwF0POhhPriv5DnSwJsNKIeGlEQ_aem_D1xa3l9bzk_Bf-Halzsy8A", "tier": 3, "show": true}, {"id": "w87", "paper": "Daily Amader Shomoy", "bn": "সামাজিক যোগাযোগ মাধ্যমে নিষ্ক্রিয় ইবি", "en": "IU Inactive on Social Media", "date": "01 Jan 2024", "link": "https://epaper.dainikamadershomoy.com/2024/01/01/page-04?fbclid=IwY2xjawNHOnNleHRuA2FlbQIxMABicmlkETFPczhjaEtUQVZyRUJnSGhsAR6E7xN7yFw0zRoPQJtLPRrycEdp3-wyQM28wci2177YUGvKuIJPqMUrmte4Cw_aem_F5M468AKrlRJN9DI5j5djw", "tier": 3, "show": true}, {"id": "w88", "paper": "Daily Kaler Kantho", "bn": "ইবির ফোয়ারা চালু হোক", "en": "Let IU's Fountain Be Activated", "date": "10 Dec 2023", "link": "https://www.facebook.com/photo.php?fbid=1995359774172984&set=pb.100010969419262.-2207520000&type=3", "tier": 3, "show": true}]}, {"id": "certs", "type": "entries", "title": "Certifications & Training", "show": true, "tier": 2, "emph": "role", "items": [{"id": "i29", "org": "Dhaka City Red Crescent Unit (at Govt. Bangla College)", "place": "", "roles": [{"title": "RC/RC Basic & First Aid Training", "date": "11–13 Jun 2022"}], "desc": "Awarded 3rd Prize in the examination held after the training.", "tier": 2, "show": true}, {"id": "i30", "org": "10 Minute School", "place": "", "roles": [{"title": "E-mail Writing Certification", "date": "09 Apr 2023"}], "desc": "", "tier": 2, "show": true}, {"id": "i31", "org": "Bangladesh Torun Column Lekhok Forum, IU Unit", "place": "", "roles": [{"title": "Letter and Column Writing Certification", "date": "20 Nov 2023"}], "desc": "", "tier": 2, "show": true}]}, {"id": "skills", "type": "kv", "title": "Skills", "show": true, "tier": 1, "emph": "org", "items": [{"id": "i32", "label": "Technical", "value": "Microsoft Office (Word, Excel, PowerPoint) · Data Analysis using Excel · Presentation & Banner Design (PowerPoint)", "tier": 1, "show": true}, {"id": "i33", "label": "Writing & Media", "value": "News reporting · Column & feature writing · Science communication", "tier": 1, "show": true}, {"id": "i34", "label": "Languages", "value": "English and Bengali (fluent)", "tier": 1, "show": true}, {"id": "i35", "label": "Professional", "value": "Effective presentation · Time management · Team collaboration · Adaptable, quick learner of new technologies and processes", "tier": 1, "show": true}]}, {"id": "interests", "type": "kv", "title": "Interests", "show": true, "tier": 2, "emph": "org", "items": [{"id": "i36", "label": "Hobbies", "value": "Gardening & green care · Reading (fiction & non-fiction) · Social advocacy & awareness writing · Volunteering & community service", "tier": 2, "show": true}, {"id": "i37", "label": "Areas of interest", "value": "Biomedical Engineering · Healthcare innovation · Research · Science writing · Environmental issues · Youth empowerment · Community service", "tier": 2, "show": true}]}, {"id": "personal", "type": "kv", "title": "Personal Information", "show": true, "tier": 2, "emph": "org", "items": [{"id": "i38", "label": "Father’s Name", "value": "", "tier": 2, "show": false}, {"id": "i39", "label": "Mother’s Name", "value": "", "tier": 2, "show": false}, {"id": "i40", "label": "Date of Birth", "value": "", "tier": 2, "show": false}, {"id": "i41", "label": "Nationality", "value": "", "tier": 2, "show": false}, {"id": "i42", "label": "Religion", "value": "", "tier": 2, "show": false}, {"id": "i43", "label": "Marital Status", "value": "", "tier": 2, "show": false}, {"id": "i44", "label": "Sex", "value": "", "tier": 2, "show": false}, {"id": "i45", "label": "Permanent Address", "value": "", "tier": 2, "show": false}]}, {"id": "refs", "type": "refs", "title": "References", "show": true, "tier": 1, "emph": "org", "items": []}], "private_stripped": true};
+var LS = 'mahim-resume-editor-v1';
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+var _uid = Date.now() % 1e6;
+function uid(p) { return (p || 'n') + (++_uid).toString(36); }
+function nonEmpty() { for (var i = 0; i < arguments.length; i++) if (arguments[i] && String(arguments[i]).trim()) return true; return false; }
+
+/* ---------------- state ---------------- */
+var state;
+function load() {
+  var s = null;
+  try { var raw = localStorage.getItem(LS); if (raw) s = JSON.parse(raw); } catch (e) {}
+  if (!s || !Array.isArray(s.sections)) s = clone(DEFAULT);
+  s.settings = Object.assign({}, DEFAULT.settings, s.settings || {});
+  s.profile = Object.assign({}, DEFAULT.profile, s.profile || {});
+  return s;
+}
+state = load();
+var saveTimer, saved = true;
+function setStatus(t, bad) { var e = $('#st'); e.textContent = t; e.style.color = bad ? '#B42318' : ''; }
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify(state)); setStatus('Saved ✓'); }
+  catch (e) { setStatus('Not saved (storage full)', true); }
+}
+function touch() { setStatus('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); schedRender(); }
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+
+/* path helpers */
+function getP(p) { return p.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, state); }
+function setP(p, v) { var k = p.split('.'), last = k.pop(), o = k.reduce(function (o, x) { return o[x]; }, state); o[last] = v; }
+
+/* ---------------- editor UI ---------------- */
+var openCards = { design: true, profile: false, contacts: false };
+var openItems = {};
+var TYPES = { entries: 'Entries (jobs, roles, education)', kv: 'Label : Value list', text: 'Paragraph text', writing: 'Articles / publications', refs: 'References' };
+var SWATCH = ['#0F4C75', '#0B6E6E', '#1F3A93', '#7A1F3D', '#2E6B34', '#2D2D2D'];
+
+function inp(label, path, val, o) {
+  o = o || {};
+  var t = o.area ? '<textarea data-b="' + path + '" rows="' + (o.rows || 3) + '">' + esc(val) + '</textarea>'
+    : '<input data-b="' + path + '" value="' + esc(val) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>';
+  return '<label class="f"' + (o.style ? ' style="' + o.style + '"' : '') + '>' + label + t + '</label>';
+}
+function mvBtns(arr, i, extra) {
+  return '<span class="mv"><button data-act="mv" data-arr="' + arr + '" data-i="' + i + '" data-d="-1" title="Move up">▲</button>' +
+    '<button data-act="mv" data-arr="' + arr + '" data-i="' + i + '" data-d="1" title="Move down">▼</button>' +
+    '<button class="x" data-act="del" data-arr="' + arr + '" data-i="' + i + '" title="Delete">✕</button></span>';
+}
+function itemTitle(s, it) {
+  if (s.type === 'entries') { var r = (it.roles && it.roles[0] && it.roles[0].title) || ''; return [it.org, r].filter(Boolean).join(' — ') || '(new entry)'; }
+  if (s.type === 'kv') return (it.label || '(new)') + (it.value ? ': ' + it.value : '');
+  if (s.type === 'writing') return (it.en || it.bn || '(new article)') + (it.paper ? ' · ' + it.paper : '');
+  if (s.type === 'refs') return it.name || '(new reference)';
+  return '';
+}
+function itemBody(s, si, it, ii) {
+  var b = 'sections.' + si + '.items.' + ii + '.';
+  if (s.type === 'entries') {
+    var h = inp('Organization / institution', b + 'org', it.org) + inp('Place / extra line (optional)', b + 'place', it.place);
+    h += '<div class="note" style="margin-top:10px"><b>Roles / degrees</b> (one line each, with its dates)</div>';
+    (it.roles || []).forEach(function (r, ri) {
+      h += '<div class="rolerow"><label class="f" style="margin:0">Title<input data-b="' + b + 'roles.' + ri + '.title" value="' + esc(r.title) + '"></label>' +
+        '<label class="f" style="margin:0">Dates<input data-b="' + b + 'roles.' + ri + '.date" value="' + esc(r.date) + '"></label>' +
+        '<button class="btn sm dng" data-act="delrole" data-si="' + si + '" data-ii="' + ii + '" data-ri="' + ri + '">✕</button></div>';
+    });
+    h += '<div class="addbar"><button class="btn sm" data-act="addrole" data-si="' + si + '" data-ii="' + ii + '">+ Add role / date line</button></div>';
+    h += inp('Details (optional, e.g. GPA, achievements)', b + 'desc', it.desc, { area: 1, rows: 2 });
+    return h;
+  }
+  if (s.type === 'kv') return inp('Label', b + 'label', it.label) + inp('Value', b + 'value', it.value, { area: 1, rows: 2 });
+  if (s.type === 'writing') return inp('Newspaper / outlet', b + 'paper', it.paper) + inp('Title (Bangla)', b + 'bn', it.bn, { area: 1, rows: 2 }) +
+    inp('Title (English)', b + 'en', it.en, { area: 1, rows: 2 }) + '<div class="grid2">' + inp('Date', b + 'date', it.date, { ph: '07 Dec 2026' }) + '</div>' + inp('Link (URL)', b + 'link', it.link);
+  if (s.type === 'refs') return inp('Name', b + 'name', it.name) + inp('Position', b + 'role', it.role, { area: 1, rows: 2 }) + inp('Organization (optional)', b + 'org', it.org) +
+    '<div class="grid2">' + inp('Email', b + 'email', it.email) + inp('Phone', b + 'phone', it.phone) + '</div>';
+  return '';
+}
+function itemCard(s, si, it, ii) {
+  var open = openItems[it.id];
+  return '<div class="item' + (open ? ' open' : '') + (it.show === false ? ' off' : '') + '" data-si="' + si + '" data-ii="' + ii + '" data-id="' + it.id + '">' +
+    '<div class="ih" data-toggle-item="' + it.id + '"><label class="sw" title="Show in resume"><input type="checkbox" data-c="sections.' + si + '.items.' + ii + '.show"' + (it.show !== false ? ' checked' : '') + '></label>' +
+    '<span class="ititle">' + esc(itemTitle(s, it)) + '</span>' + mvBtns('sections.' + si + '.items', ii) + '</div>' +
+    '<div class="ib">' + itemBody(s, si, it, ii) + '</div></div>';
+}
+function sectionCard(s, si) {
+  var open = openCards[s.id];
+  var h = '<div class="card' + (open ? ' open' : '') + (s.show ? '' : ' off') + '" data-card="' + s.id + '">' +
+    '<div class="ch" data-toggle-card="' + s.id + '"><label class="sw" title="Show this section"><input type="checkbox" data-c="sections.' + si + '.show"' + (s.show ? ' checked' : '') + '></label>' +
+    '<span class="tt">' + esc(s.title) + '</span>' + (s.items ? '<span class="cnt">' + s.items.filter(function (x) { return x.show !== false; }).length + '/' + s.items.length + '</span>' : '') +
+    mvBtns('sections', si) + '<span class="chev">▶</span></div><div class="cb">';
+  h += inp('Section title', 'sections.' + si + '.title', s.title);
+  if (s.type === 'text') h += inp('Text', 'sections.' + si + '.text', s.text, { area: 1, rows: 9 });
+  if (s.type === 'entries') {
+    h += '<label class="f">Bold part in each line<select data-b="sections.' + si + '.emph"><option value="org"' + (s.emph === 'org' ? ' selected' : '') + '>Organization (e.g. newspaper)</option><option value="role"' + (s.emph === 'role' ? ' selected' : '') + '>Title / degree</option></select></label>';
+  }
+  if (s.items) {
+    s.items.forEach(function (it, ii) { h += itemCard(s, si, it, ii); });
+    h += '<div class="addbar"><button class="btn sm" data-act="additem" data-si="' + si + '">+ Add item</button>' +
+      (s.type === 'writing' ? '<button class="btn sm" data-act="sortdate" data-si="' + si + '">Sort newest first</button>' : '') +
+      '<button class="btn sm" data-act="showall" data-si="' + si + '">Show all</button><button class="btn sm" data-act="hideall" data-si="' + si + '">Hide all</button></div>';
+  }
+  h += '<div class="addbar"><button class="btn sm dng" data-act="del" data-arr="sections" data-i="' + si + '">Delete this section</button></div>';
+  return h + '</div></div>';
+}
+function designCard() {
+  var S = state.settings, P = state.profile;
+  function chips(path, opts, cur) {
+    return '<div class="chips">' + opts.map(function (o) { return '<button class="chip" data-act="set" data-p="' + path + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  }
+  var h = '<div class="card' + (openCards.design ? ' open' : '') + '" data-card="design"><div class="ch" data-toggle-card="design"><span class="tt">⚙ Layout &amp; quick setup</span><span class="chev">▶</span></div><div class="cb">';
+  h += '<label class="f">Level of detail (one tap, you can still fine-tune)</label>' + chips('settings.level', [[1, 'Compact (1–2 pages)'], [2, 'Standard'], [3, 'Full (all details)']], S.level);
+  h += '<div class="note">Compact = key roles only · Standard = + earlier roles, reports, certificates, personal info · Full = everything, incl. all 30 articles.</div>';
+  h += '<label class="f">Accent color</label><div class="chips">' + SWATCH.map(function (c) { return '<button class="swatch" style="background:' + c + '" data-act="set" data-p="settings.accent" data-v="' + c + '" aria-pressed="' + (S.accent.toLowerCase() === c.toLowerCase()) + '" aria-label="' + c + '"></button>'; }).join('') +
+    '<input type="color" class="swatch" style="padding:0;background:none" data-b="settings.accent" value="' + esc(S.accent) + '" aria-label="Custom color"></div>';
+  h += '<label class="f">Text size</label>' + chips('settings.fontScale', [[0.92, 'Small'], [1, 'Normal'], [1.08, 'Large']], S.fontScale);
+  h += '<label class="f">Page margins</label>' + chips('settings.margin', [['tight', 'Tight'], ['normal', 'Normal'], ['roomy', 'Roomy']], S.margin);
+  h += '<label class="f">Article titles</label>' + chips('settings.titles', [['both', 'Bangla + English'], ['bn', 'Bangla only'], ['en', 'English only']], S.titles);
+  h += '<div class="row2"><label class="sw"><input type="checkbox" data-c="settings.showPhoto"' + (S.showPhoto ? ' checked' : '') + '> Photo</label>' +
+    '<label class="sw"><input type="checkbox" data-c="settings.showSignature"' + (S.showSignature ? ' checked' : '') + '> Signature</label>' +
+    '<label class="sw"><input type="checkbox" data-c="settings.footer"' + (S.footer ? ' checked' : '') + '> Page footer</label>' +
+    '<label class="sw"><input type="checkbox" data-c="settings.showDeclaration"' + (S.showDeclaration ? ' checked' : '') + '> Declaration</label></div>';
+  h += inp('Declaration text', 'settings.declaration', S.declaration, { area: 1, rows: 2 });
+  h += '<label class="f">Date under declaration</label>' + chips('settings.declMode', [['auto', 'Today (auto)'], ['custom', 'Custom'], ['none', 'None']], S.declMode || (S.declDate === 'auto' ? 'auto' : S.declDate === 'none' ? 'none' : 'custom'));
+  if ((S.declMode || '') === 'custom') h += inp('Custom date text', 'settings.declCustom', S.declCustom || '');
+  h += inp('PDF / Word file name', 'settings.fileName', S.fileName);
+  return h + '</div></div>';
+}
+function profileCard() {
+  var P = state.profile;
+  var h = '<div class="card' + (openCards.profile ? ' open' : '') + '" data-card="profile"><div class="ch" data-toggle-card="profile"><span class="tt">👤 Name, photo &amp; signature</span><span class="chev">▶</span></div><div class="cb">';
+  h += inp('Full name', 'profile.name', P.name) + inp('Headline (under your name)', 'profile.headline', P.headline, { area: 1, rows: 2 });
+  h += '<label class="f">Photo</label><div class="row2">' + (P.photo ? '<img class="thumb" src="' + P.photo + '" alt="">' : '<span class="note">No photo yet</span>') +
+    '<button class="btn sm" data-act="photo">Choose photo…</button>' + (P.photo ? '<button class="btn sm dng" data-act="rmphoto">Remove</button>' : '') + '</div>';
+  h += '<label class="f">Signature (white background is removed automatically)</label><div class="row2">' + (P.signature ? '<img class="thumb sig" src="' + P.signature + '" alt="">' : '<span class="note">No signature yet</span>') +
+    '<button class="btn sm" data-act="sign">Choose signature…</button>' + (P.signature ? '<button class="btn sm dng" data-act="rmsign">Remove</button>' : '') + '</div>';
+  return h + '</div></div>';
+}
+function contactsCard() {
+  var h = '<div class="card' + (openCards.contacts ? ' open' : '') + '" data-card="contacts"><div class="ch" data-toggle-card="contacts"><span class="tt">☎ Contact details</span><span class="cnt">' + state.contacts.filter(function (c) { return c.show && c.value; }).length + '/' + state.contacts.length + '</span><span class="chev">▶</span></div><div class="cb">';
+  state.contacts.forEach(function (c, i) {
+    h += '<div class="item open" data-id="' + c.id + '" style="margin-top:8px"><div class="ih" style="cursor:default"><label class="sw"><input type="checkbox" data-c="contacts.' + i + '.show"' + (c.show ? ' checked' : '') + '></label><span class="ititle">' + esc(c.label) + '</span>' + mvBtns('contacts', i) + '</div>' +
+      '<div class="ib" style="display:block"><div class="grid2">' + inp('Label', 'contacts.' + i + '.label', c.label) + inp('Shown text', 'contacts.' + i + '.value', c.value) + '</div>' + inp('Link (optional)', 'contacts.' + i + '.href', c.href, { ph: 'https://… or mailto:… or tel:…' }) + '</div></div>';
+  });
+  return h + '<div class="addbar"><button class="btn sm" data-act="addcontact">+ Add contact line</button></div></div></div>';
+}
+function banner() {
+  if (!state.private_stripped) return '';
+  return '<div class="banner"><b>🔒 Your private details are not in this page</b>Phone, address, personal info, references, photo and signature are kept out of the public GitHub file on purpose. Import your private data file once on this device (it is then remembered in this browser).' +
+    '<div class="addbar"><button class="btn pri sm" data-m="import">Import my data file…</button></div></div>';
+}
+function renderEditor() {
+  var ed = $('#editor'), top = ed.scrollTop;
+  var h = banner() + designCard() + profileCard() + contactsCard();
+  h += '<div class="note" style="margin:10px 4px 6px"><b>Sections</b> — tick = show in resume · ▲▼ = reorder · tap a title to edit</div>';
+  state.sections.forEach(function (s, si) { h += sectionCard(s, si); });
+  h += '<div class="card" style="padding:12px"><b>+ Add a new section</b><div class="chips">' + Object.keys(TYPES).map(function (k) { return '<button class="chip" data-act="addsec" data-type="' + k + '">' + TYPES[k] + '</button>'; }).join('') + '</div></div>';
+  ed.innerHTML = h; ed.scrollTop = top;
+}
+
+/* ---------------- editor events ---------------- */
+var edEl = $('#editor');
+edEl.addEventListener('input', function (e) {
+  var t = e.target, p = t.getAttribute('data-b');
+  if (!p) return;
+  setP(p, t.value);
+  var it = t.closest('.item');
+  if (it && it.getAttribute('data-si') != null) {
+    var s = state.sections[+it.getAttribute('data-si')], item = s.items[+it.getAttribute('data-ii')];
+    $('.ititle', it).textContent = itemTitle(s, item);
+  }
+  var card = t.closest('.card');
+  if (p.match(/^sections\.\d+\.title$/) && card) $('.ch .tt', card).textContent = t.value;
+  if (p === 'settings.accent') $$('.swatch[data-act=set]', edEl).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v').toLowerCase() === t.value.toLowerCase()); });
+  touch();
+});
+edEl.addEventListener('change', function (e) {
+  var t = e.target, p = t.getAttribute('data-c');
+  if (!p) return;
+  setP(p, t.checked); touch();
+  var card = t.closest('.card'), it = t.closest('.item[data-si]');
+  if (it) it.classList.toggle('off', !t.checked); else if (card && p.match(/^sections\.\d+\.show$/)) card.classList.toggle('off', !t.checked);
+  if (it || p.match(/^sections/)) { var c = t.closest('.card'); var s = state.sections.filter(function (x) { return x.id === c.getAttribute('data-card'); })[0]; if (s && s.items) $('.cnt', c).textContent = s.items.filter(function (x) { return x.show !== false; }).length + '/' + s.items.length; }
+});
+function defaultItem(type) {
+  var id = uid('i');
+  if (type === 'entries') return { id: id, org: '', place: '', roles: [{ title: '', date: '' }], desc: '', tier: 3, show: true };
+  if (type === 'kv') return { id: id, label: '', value: '', tier: 3, show: true };
+  if (type === 'writing') return { id: id, paper: '', bn: '', en: '', date: '', link: '', tier: 3, show: true };
+  if (type === 'refs') return { id: id, name: '', role: '', org: '', email: '', phone: '', tier: 3, show: true };
+}
+function moveArr(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return false; var x = arr.splice(i, 1)[0]; arr.splice(j, 0, x); return true; }
+function dateNum(s) { var t = Date.parse(String(s).replace(/(\d+) (\w+) (\d{4})/, '$2 $1, $3')); return isNaN(t) ? 0 : t; }
+function applyLevel(L) {
+  state.settings.level = L;
+  state.sections.forEach(function (s) {
+    s.show = s.tier <= L;
+    (s.items || []).forEach(function (it) { it.show = (it.tier || 1) <= L; });
+  });
+}
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var menuBtn = t.closest('[data-m]');
+  if (menuBtn) { menuAction(menuBtn.getAttribute('data-m')); return; }
+  if (!t.closest('#menu') && t.id !== 'b-more') $('#menu').hidden = true;
+  var b = t.closest('[data-act]');
+  if (b && edEl.contains(b)) {
+    var a = b.getAttribute('data-act'), re = true;
+    if (a === 'mv') { var arr = getP(b.getAttribute('data-arr')); moveArr(arr, +b.getAttribute('data-i'), +b.getAttribute('data-d')); }
+    else if (a === 'del') {
+      var arr2 = getP(b.getAttribute('data-arr')), i = +b.getAttribute('data-i');
+      var nm = (arr2[i].title || arr2[i].label || itemTitle({ type: 'entries' }, arr2[i]) || 'this item');
+      if (!confirm('Delete "' + String(nm).slice(0, 60) + '"?')) return;
+      arr2.splice(i, 1);
+    }
+    else if (a === 'additem') { var s = state.sections[+b.getAttribute('data-si')]; var it = defaultItem(s.type); s.items.unshift(it); openItems[it.id] = true; }
+    else if (a === 'addrole') { state.sections[+b.getAttribute('data-si')].items[+b.getAttribute('data-ii')].roles.push({ title: '', date: '' }); }
+    else if (a === 'delrole') { state.sections[+b.getAttribute('data-si')].items[+b.getAttribute('data-ii')].roles.splice(+b.getAttribute('data-ri'), 1); }
+    else if (a === 'sortdate') { state.sections[+b.getAttribute('data-si')].items.sort(function (x, y) { return dateNum(y.date) - dateNum(x.date); }); }
+    else if (a === 'showall' || a === 'hideall') { state.sections[+b.getAttribute('data-si')].items.forEach(function (x) { x.show = a === 'showall'; }); }
+    else if (a === 'addcontact') { state.contacts.push({ id: uid('c'), label: '', value: '', href: '', show: true }); openCards.contacts = true; }
+    else if (a === 'addsec') {
+      var type = b.getAttribute('data-type'), id = uid('s');
+      var ns = { id: id, type: type, title: 'New section', show: true, tier: 1, emph: 'org' };
+      if (type === 'text') ns.text = ''; else ns.items = [defaultItem(type)];
+      state.sections.push(ns); openCards[id] = true;
+    }
+    else if (a === 'set') {
+      var v = b.getAttribute('data-v'), p = b.getAttribute('data-p');
+      if (p === 'settings.level') { applyLevel(+v); }
+      else if (p === 'settings.declMode') { state.settings.declMode = v; state.settings.declDate = v === 'auto' ? 'auto' : v === 'none' ? 'none' : (state.settings.declCustom || ''); }
+      else setP(p, isNaN(+v) || p === 'settings.accent' ? v : +v);
+    }
+    else if (a === 'photo') { $('#f-photo').click(); re = false; }
+    else if (a === 'sign') { $('#f-sign').click(); re = false; }
+    else if (a === 'rmphoto') { state.profile.photo = null; }
+    else if (a === 'rmsign') { state.profile.signature = null; }
+    if (re) { renderEditor(); touch(); }
+    return;
+  }
+  var ti = t.closest('[data-toggle-item]');
+  if (ti && !t.closest('.mv') && !t.closest('.sw')) { var id2 = ti.getAttribute('data-toggle-item'); openItems[id2] = !openItems[id2]; ti.parentNode.classList.toggle('open', !!openItems[id2]); return; }
+  var tc = t.closest('[data-toggle-card]');
+  if (tc && !t.closest('.mv') && !t.closest('.sw')) { var cid = tc.getAttribute('data-toggle-card'); openCards[cid] = !openCards[cid]; tc.parentNode.classList.toggle('open', !!openCards[cid]); }
+});
+/* settings that need custom handling on typing */
+edEl.addEventListener('input', function (e) {
+  if (e.target.getAttribute('data-b') === 'settings.declCustom') { state.settings.declDate = e.target.value; }
+});
+
+/* ---------------- images ---------------- */
+function readImage(file, maxW, cb) {
+  var fr = new FileReader();
+  fr.onload = function () { var im = new Image(); im.onload = function () { cb(im); }; im.onerror = function () { toast('Could not read that image'); }; im.src = fr.result; };
+  fr.readAsDataURL(file);
+}
+$('#f-photo').addEventListener('change', function (e) {
+  var f = e.target.files[0]; if (!f) return; e.target.value = '';
+  readImage(f, 1400, function (im) {
+    var k = Math.min(1, 1400 / im.width), c = document.createElement('canvas');
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    state.profile.photo = c.toDataURL('image/jpeg', 0.92); renderEditor(); touch();
+  });
+});
+$('#f-sign').addEventListener('change', function (e) {
+  var f = e.target.files[0]; if (!f) return; e.target.value = '';
+  readImage(f, 1200, function (im) {
+    var k = Math.min(1, 1200 / im.width), c = document.createElement('canvas');
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    var x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height);
+    var d = x.getImageData(0, 0, c.width, c.height), a = d.data, hasAlpha = false, i;
+    for (i = 3; i < a.length; i += 4) if (a[i] < 250) { hasAlpha = true; break; }
+    if (!hasAlpha) for (i = 0; i < a.length; i += 4) { var lum = (a[i] + a[i + 1] + a[i + 2]) / 3; a[i + 3] = Math.max(0, Math.min(255, (255 - lum) * 1.35)); a[i] = a[i + 1] = a[i + 2] = 0; }
+    x.putImageData(d, 0, 0); state.profile.signature = c.toDataURL('image/png'); renderEditor(); touch();
+  });
+});
+
+/* ---------------- resume rendering ---------------- */
+function visible(s) { return (s.items || []).filter(function (it) { return it.show !== false; }); }
+function todayStr() { return new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }); }
+function declDate() { var S = state.settings; if (S.declDate === 'none') return ''; if (!S.declDate || S.declDate === 'auto') return todayStr(); return S.declDate; }
+function A(url, inner) { return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + '</a>' : inner; }
+
+function buildBlocks() {
+  var B = [], S = state.settings, P = state.profile;
+  var contacts = state.contacts.filter(function (c) { return c.show && nonEmpty(c.value); });
+  var h = '<div class="rh"><div class="rh-l"><h1>' + esc(P.name) + '</h1>' + (P.headline ? '<div class="hl">' + esc(P.headline) + '</div>' : '') +
+    (contacts.length ? '<div class="ct' + (S.showPhoto && P.photo ? '' : ' two') + '">' + contacts.map(function (c) { return '<div><span class="l">' + esc(c.label) + '</span><span class="v">' + A(c.href, esc(c.value)) + '</span></div>'; }).join('') + '</div>' : '') + '</div>' +
+    (S.showPhoto && P.photo ? '<img class="ph" src="' + P.photo + '" alt="">' : '') + '</div>';
+  B.push({ h: h, k: false });
+  state.sections.forEach(function (s) {
+    if (!s.show) return;
+    if (s.type === 'text') {
+      if (!nonEmpty(s.text)) return;
+      B.push({ h: '<div class="st"><div>' + esc(s.title) + '</div></div>', k: true });
+      String(s.text).split(/\n+/).forEach(function (p) { B.push({ h: '<div class="tx">' + esc(p) + '</div>', k: false }); });
+      return;
+    }
+    var items = visible(s).filter(function (it) {
+      if (s.type === 'entries') return nonEmpty(it.org, it.desc) || (it.roles || []).some(function (r) { return nonEmpty(r.title, r.date); });
+      if (s.type === 'kv') return nonEmpty(it.value);
+      if (s.type === 'writing') return nonEmpty(it.bn, it.en);
+      if (s.type === 'refs') return nonEmpty(it.name);
+      return false;
+    });
+    if (!items.length) return;
+    B.push({ h: '<div class="st"><div>' + esc(s.title) + (s.type === 'writing' ? ' (' + items.length + ')' : '') + '</div></div>', k: true });
+    if (s.type === 'entries') items.forEach(function (it) {
+      var roles = (it.roles || []).filter(function (r) { return nonEmpty(r.title, r.date); }), x;
+      if (roles.length <= 1) {
+        var r = roles[0] || { title: '', date: '' }, role1 = s.emph === 'role';
+        var a = role1 ? r.title : it.org, bb = role1 ? it.org : r.title;
+        x = '<div class="it"><div class="row"><div class="l">' + (a ? '<b>' + esc(a) + '</b>' : '') + (a && bb ? '<span class="sep">—</span>' : '') + (bb ? '<span class="' + (role1 ? 'm' : '') + '">' + esc(bb) + '</span>' : '') + '</div>' + (r.date ? '<div class="d">' + esc(r.date) + '</div>' : '') + '</div>';
+      } else {
+        x = '<div class="it"><div class="row"><div class="l"><b>' + esc(it.org) + '</b></div></div>' + roles.map(function (r) { return '<div class="row r2"><div class="l">' + esc(r.title) + '</div><div class="d">' + esc(r.date) + '</div></div>'; }).join('');
+      }
+      if (it.place && s.emph !== 'role') x += '<div class="sub">' + esc(it.place) + '</div>';
+      if (it.desc) x += '<div class="sub">' + esc(it.desc) + '</div>';
+      B.push({ h: x + '</div>', k: false });
+    });
+    else if (s.type === 'writing') items.forEach(function (it) {
+      var mode = S.titles, main = mode === 'en' ? (it.en || it.bn) : (it.bn || it.en), sub = mode === 'both' && it.bn && it.en ? esc(it.en) : '';
+      B.push({ h: '<div class="wi"><div class="row"><div class="l t">' + A(it.link, esc(main)) + '</div><div class="d">' + esc(it.date) + '</div></div><div class="sub">' + sub + (sub && it.paper ? '<span class="sep">·</span>' : '') + (it.paper ? '<i>' + esc(it.paper) + '</i>' : '') + '</div></div>', k: false });
+    });
+    else if (s.type === 'kv') items.forEach(function (it) { B.push({ h: '<div class="kv"><div class="k">' + esc(it.label) + '</div><div class="v">' + esc(it.value) + '</div></div>', k: false }); });
+    else if (s.type === 'refs') {
+      for (var i = 0; i < items.length; i += 2) {
+        B.push({ h: '<div class="refs">' + [items[i], items[i + 1]].map(function (r) {
+          if (!r) return '<div></div>';
+          return '<div class="ref"><div class="n">' + esc(r.name) + '</div>' + (r.role ? '<div class="m">' + esc(r.role) + '</div>' : '') + (r.org ? '<div class="m">' + esc(r.org) + '</div>' : '') +
+            (r.email ? '<div><span class="m">Email: </span>' + esc(r.email) + '</div>' : '') + (r.phone ? '<div><span class="m">Phone: </span>' + esc(r.phone) + '</div>' : '') + '</div>';
+        }).join('') + '</div>', k: false });
+      }
+    }
+  });
+  if (S.showDeclaration) {
+    var dt = declDate();
+    B.push({ h: '<div class="decl">' + (S.declaration ? '<div class="q">' + esc(S.declaration) + '</div>' : '') + (dt ? '<div class="m" style="margin-top:1.5mm">Date: ' + esc(dt) + '</div>' : '') +
+      (S.showSignature && P.signature ? '<img class="sig" src="' + P.signature + '" alt="">' : '<div style="height:12mm"></div>') + '<div><b>' + esc(P.name) + '</b></div></div>', k: false, last: true });
+  }
+  return B;
+}
+var MARG = { tight: [10, 12, 13], normal: [14, 15, 17], roomy: [18, 18, 20] };
+var renderTimer, renderSeq = 0;
+function schedRender() { clearTimeout(renderTimer); renderTimer = setTimeout(renderResume, 120); }
+function applyVars(el) {
+  var S = state.settings, m = MARG[S.margin] || MARG.normal;
+  el.style.setProperty('--acc', S.accent); el.style.setProperty('--fs', S.fontScale);
+  el.style.setProperty('--pt', m[0] + 'mm'); el.style.setProperty('--ps', m[1] + 'mm'); el.style.setProperty('--pb', m[2] + 'mm');
+}
+function renderResume() {
+  var S = state.settings, m = MARG[S.margin] || MARG.normal;
+  var meas = $('#measure'), probe = $('#probe');
+  var pageH = probe.getBoundingClientRect().height, pageW = probe.getBoundingClientRect().width;
+  var mmPx = pageW / 210;
+  applyVars(meas);
+  var contentW = pageW - 2 * m[1] * mmPx, contentH = pageH - (m[0] + m[2]) * mmPx;
+  meas.style.width = contentW + 'px';
+  var blocks = buildBlocks();
+  meas.innerHTML = blocks.map(function (b) { return '<div class="blk">' + b.h + '</div>'; }).join('');
+  var els = $$('.blk', meas);
+  els.forEach(function (el, i) { blocks[i].hgt = el.getBoundingClientRect().height; });
+  var pages = [[]], y = 0;
+  blocks.forEach(function (b) {
+    var cur = pages[pages.length - 1];
+    if (y + b.hgt > contentH + 0.5 && cur.length) {
+      var moved = [];
+      while (cur.length && cur[cur.length - 1].k) moved.unshift(cur.pop());
+      if (!cur.length) { cur.push.apply(cur, moved); moved = []; }
+      pages.push(moved); cur = moved;
+      y = moved.reduce(function (a, x) { return a + x.hgt; }, 0);
+    }
+    cur.push(b); y += b.hgt;
+  });
+  var N = pages.length, nm = esc(state.profile.name);
+  var html = pages.map(function (pg, i) {
+    return '<section class="page rs">' + '<div class="pb">' + pg.map(function (b, j) { return j === 0 && i > 0 ? b.h.replace('class="st"', 'class="st" style="padding-top:0"') : b.h; }).join('') + '</div>' +
+      (S.footer ? '<div class="pf"><span>' + nm + ' · Resume</span><span>Page ' + (i + 1) + ' / ' + N + '</span></div>' : '') + '</section>';
+  }).join('');
+  var host = $('#pages'); host.innerHTML = html;
+  $$('.page', host).forEach(function (p) { applyVars(p); });
+  fitScale(N, pageW, pageH);
+  window.__pageCount = N;
+}
+function fitScale(N, pageW, pageH) {
+  var v = $('#view'), avail = v.clientWidth - 24;
+  if (!pageW) { var pr = $('#probe').getBoundingClientRect(); pageW = pr.width; pageH = pr.height; }
+  if (!N) N = $$('.page').length || 1;
+  var k = Math.min(1, avail / pageW); if (k <= 0 || !isFinite(k)) k = 1;
+  var o = $('#sc-outer'), p = $('#pages');
+  p.style.transform = 'scale(' + k + ')';
+  o.style.width = (pageW * k) + 'px'; o.style.height = ((pageH + 14) * N * k) + 'px';
+}
+window.addEventListener('resize', function () { fitScale(); });
+
+/* ---------------- downloads ---------------- */
+function fname() { return (state.settings.fileName || 'Resume').replace(/[^\w.\- ]+/g, '_'); }
+function downloadBlob(blob, name) {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function printPDF() {
+  renderResume();
+  var old = document.title; document.title = fname();
+  toast('In the print window choose “Save as PDF”');
+  setTimeout(function () { window.print(); setTimeout(function () { document.title = old; }, 1500); }, 350);
+}
+function loadScript(u) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+function loadDocx() {
+  if (window.docx) return Promise.resolve();
+  var urls = ['https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js', 'https://unpkg.com/docx@8.5.0/build/index.umd.js'], i = 0;
+  return (function next() { return loadScript(urls[i]).then(function () { if (!window.docx) throw 0; }).catch(function () { if (++i < urls.length) return next(); throw new Error('docx library could not be loaded'); }); })();
+}
+function downloadWord() {
+  toast('Preparing Word file…');
+  loadDocx().then(function () {
+    var d = clone(state); d.settings.declDate = declDate() || 'none';
+    var doc = buildDocx(d, window.docx, { today: todayStr() });
+    return window.docx.Packer.toBlob(doc);
+  }).then(function (b) { downloadBlob(b, fname() + '.docx'); }).catch(function (e) { toast('Word export needs internet (library). ' + (e.message || '')); });
+}
+$('#b-pdf').addEventListener('click', printPDF);
+$('#b-word').addEventListener('click', downloadWord);
+$('#b-more').addEventListener('click', function (e) { e.stopPropagation(); var m = $('#menu'); m.hidden = !m.hidden; });
+
+function menuAction(a) {
+  $('#menu').hidden = true;
+  if (a === 'export') {
+    downloadBlob(new Blob([JSON.stringify(state)], { type: 'application/json' }), 'resume-data-PRIVATE.json');
+    toast('Backup downloaded — keep this file private (do not upload to GitHub)');
+  } else if (a === 'import') $('#f-import').click();
+  else if (a === 'reset') { if (confirm('Reset everything to the default data of this page? Your local edits will be lost.')) { state = clone(DEFAULT); state.settings = Object.assign({}, DEFAULT.settings); save(); renderEditor(); renderResume(); } }
+  else if (a === 'help') showHelp();
+}
+$('#f-import').addEventListener('change', function (e) {
+  var f = e.target.files[0]; if (!f) return; e.target.value = '';
+  var fr = new FileReader();
+  fr.onload = function () {
+    try {
+      var d = JSON.parse(fr.result);
+      if (!d || !Array.isArray(d.sections) || !d.profile) throw 0;
+      d.settings = Object.assign({}, DEFAULT.settings, d.settings || {});
+      state = d; save(); renderEditor(); renderResume(); toast('Data imported ✓');
+    } catch (x) { toast('That file is not a valid resume data file'); }
+  };
+  fr.readAsText(f);
+});
+function showHelp() {
+  var d = document.createElement('div'); d.className = 'modal';
+  d.innerHTML = '<div><h2>Help &amp; tips</h2><ul>' +
+    '<li><b>Edit</b> on the left (phone: “Edit” tab), live preview on the right (“Preview” tab).</li>' +
+    '<li><b>Tick boxes</b> show/hide any section or single item. <b>▲▼</b> reorder. Use <b>Compact / Standard / Full</b> for a one-tap version for each application.</li>' +
+    '<li><b>PDF:</b> tap “PDF”, then in the print window choose <i>Save as PDF</i> (paper A4, margins None). Text stays selectable and links stay clickable.</li>' +
+    '<li><b>Word:</b> tap “Word” (needs internet once to load the Word library).</li>' +
+    '<li>Everything auto-saves in <i>this browser</i>. Use <b>⋯ → Export my data</b> to back up or move to another device, and <b>Import</b> there.</li>' +
+    '<li>Change the date of a role, add a new job or article: open its section and tap <b>+ Add item</b>.</li></ul>' +
+    '<p style="text-align:right"><button class="btn pri" id="hclose">OK</button></p></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.id === 'hclose') d.remove(); });
+}
+
+/* mobile tabs */
+$('#tabs').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  document.body.setAttribute('data-tab', b.getAttribute('data-t'));
+  $$('#tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  setTimeout(function () { fitScale(); }, 30);
+});
+
+/* ---------------- init ---------------- */
+if (state.settings.declMode == null) state.settings.declMode = state.settings.declDate === 'auto' ? 'auto' : state.settings.declDate === 'none' ? 'none' : 'custom';
+renderEditor(); renderResume(); setStatus('Saved ✓');
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { renderResume(); });
+window.__ready = true;
+})();
+</script>
+</body>
+</html>
