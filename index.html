@@ -303,7 +303,7 @@ function buildDocx(data, D, opts) {
       out.push(para(ch, { before: 70, tabs: RT, keepNext: !!(it.place || it.desc) }));
     } else {
       out.push(para([run(it.org, { bold: true })], { before: 70, keepNext: true }));
-      if (it.place && s.emph !== 'role') out.push(para([run(it.place, { size: 9, color: MUTE })], { indent: { left: 200 }, keepNext: true }));
+      if (it.place && s.emph !== 'role') out.push(para([run(it.place, { size: 9, color: MUTE })], { keepNext: true }));
       roles.forEach(function (r, i) {
         out.push(para([run(r.title), new D.TextRun({ text: '\t', font: FONT }), run(roleDate(r, S), { color: MUTE, size: 9.5 })],
           { tabs: RT, indent: { left: 200 }, keepNext: i < roles.length - 1 || !!(it.place || it.desc) }));
@@ -776,7 +776,7 @@ function buildBlocks() {
         var a = role1 ? r.title : it.org, bb = role1 ? it.org : r.title;
         x = '<div class="it"><div class="row"><div class="l">' + (a ? '<b>' + esc(a) + '</b>' : '') + (a && bb ? '<span class="sep">—</span>' : '') + (bb ? '<span class="' + (role1 ? 'm' : '') + '">' + esc(bb) + '</span>' : '') + '</div>' + (rdate ? '<div class="d">' + esc(rdate) + '</div>' : '') + '</div>';
       } else {
-        x = '<div class="it"><div class="row"><div class="l"><b>' + esc(it.org) + '</b></div></div>' + (it.place && s.emph !== 'role' ? '<div class="sub" style="padding-left:2.4mm">' + esc(it.place) + '</div>' : '') + roles.map(function (r) { return '<div class="row r2"><div class="l">' + esc(r.title) + '</div><div class="d">' + esc(roleDate(r, S)) + '</div></div>'; }).join('');
+        x = '<div class="it"><div class="row"><div class="l"><b>' + esc(it.org) + '</b></div></div>' + (it.place && s.emph !== 'role' ? '<div class="sub">' + esc(it.place) + '</div>' : '') + roles.map(function (r) { return '<div class="row r2"><div class="l">' + esc(r.title) + '</div><div class="d">' + esc(roleDate(r, S)) + '</div></div>'; }).join('');
       }
       if (it.place && s.emph !== 'role' && roles.length <= 1) x += '<div class="sub">' + esc(it.place) + '</div>';
       if (it.desc) x += '<div class="sub">' + esc(it.desc) + '</div>';
