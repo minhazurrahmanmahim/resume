@@ -500,12 +500,17 @@ function itemBody(s, si, it, ii) {
     '<div class="grid2">' + inp('Email', b + 'email', it.email) + inp('Phone', b + 'phone', it.phone) + '</div>';
   return '';
 }
+function moveSel(s, si, ii) {
+  var opts = state.sections.map(function (t, ti) { return ti !== si && t.type === s.type && t.items ? '<option value="' + ti + '">' + esc(t.title) + '</option>' : ''; }).join('');
+  if (!opts) return '';
+  return '<label class="f" style="margin-top:12px">Move this item to another section<select data-move="' + si + ',' + ii + '"><option value="">Choose section…</option>' + opts + '</select></label>';
+}
 function itemCard(s, si, it, ii) {
   var open = openItems[it.id];
   return '<div class="item' + (open ? ' open' : '') + (it.show === false ? ' off' : '') + '" data-si="' + si + '" data-ii="' + ii + '" data-id="' + it.id + '">' +
     '<div class="ih" data-toggle-item="' + it.id + '"><label class="sw" title="Show in resume"><input type="checkbox" data-c="sections.' + si + '.items.' + ii + '.show"' + (it.show !== false ? ' checked' : '') + '></label>' +
     '<span class="ititle">' + esc(itemTitle(s, it)) + '</span>' + mvBtns('sections.' + si + '.items', ii) + '</div>' +
-    '<div class="ib">' + itemBody(s, si, it, ii) + '</div></div>';
+    '<div class="ib">' + itemBody(s, si, it, ii) + moveSel(s, si, ii) + '</div></div>';
 }
 function sectionCard(s, si) {
   var open = openCards[s.id];
@@ -522,6 +527,7 @@ function sectionCard(s, si) {
     s.items.forEach(function (it, ii) { h += itemCard(s, si, it, ii); });
     h += '<div class="addbar"><button class="btn sm" data-act="additem" data-si="' + si + '">+ Add item</button>' +
       (s.type === 'writing' ? '<button class="btn sm" data-act="sortdate" data-si="' + si + '">Sort newest first</button>' : '') +
+      (s.type === 'entries' ? '<button class="btn sm" data-act="sortentries" data-si="' + si + '">Sort by date (newest first)</button>' : '') +
       '<button class="btn sm" data-act="showall" data-si="' + si + '">Show all</button><button class="btn sm" data-act="hideall" data-si="' + si + '">Hide all</button></div>';
   }
   h += '<div class="addbar"><button class="btn sm dng" data-act="del" data-arr="sections" data-i="' + si + '">Delete this section</button></div>';
@@ -533,6 +539,7 @@ function designCard() {
     return '<div class="chips">' + opts.map(function (o) { return '<button class="chip" data-act="set" data-p="' + path + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>';
   }
   var h = '<div class="card' + (openCards.design ? ' open' : '') + '" data-card="design"><div class="ch" data-toggle-card="design"><span class="tt">⚙ Layout &amp; quick setup</span><span class="chev">▶</span></div><div class="cb">';
+  h += '<div class="row2"><button class="btn sm pri" data-act="sortall">⇅ Sort all sections by date (newest first)</button></div><div class="note">Sorts every section’s items and each item’s roles, latest / “Present” first.</div>';
   h += '<label class="f">Level of detail (one tap, you can still fine-tune)</label>' + chips('settings.level', [[1, 'Compact (1–2 pages)'], [2, 'Standard'], [3, 'Full (all details)']], S.level);
   h += '<div class="note">Compact = key roles only · Standard = + earlier roles, reports, certificates, personal info · Full = everything, incl. all 30 articles.</div>';
   h += '<label class="f">Accent color</label><div class="chips">' + SWATCH.map(function (c) { return '<button class="swatch" style="background:' + c + '" data-act="set" data-p="settings.accent" data-v="' + c + '" aria-pressed="' + (S.accent.toLowerCase() === c.toLowerCase()) + '" aria-label="' + c + '"></button>'; }).join('') +
@@ -623,6 +630,18 @@ function defaultItem(type) {
 }
 function moveArr(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return false; var x = arr.splice(i, 1)[0]; arr.splice(j, 0, x); return true; }
 function dateNum(s) { var t = Date.parse(s); return isNaN(t) ? 0 : t; }
+function dkey(v) { var m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(String(v || '')); if (!m) return 0; return (+m[1]) * 10000 + (m[2] ? +m[2] : 12) * 100 + (m[3] ? +m[3] : 31); }
+function roleKeys(r) {
+  var ongoing = r.present || r.status === 'ongoing';
+  return [ongoing ? 99999999 : dkey(r.to || r.from), dkey(r.from || r.to)];
+}
+function cmpKeys(a, b) { return (b[0] - a[0]) || (b[1] - a[1]); }
+function sortEntries(s) {
+  s.items.forEach(function (it) { if (it.roles) it.roles.sort(function (x, y) { return cmpKeys(roleKeys(x), roleKeys(y)); }); });
+  var k = function (it) { var best = [0, 0]; (it.roles || []).forEach(function (r) { var q = roleKeys(r); if (cmpKeys(q, best) < 0) best = q; }); return best; };
+  s.items.sort(function (x, y) { return cmpKeys(k(x), k(y)); });
+}
+function sortWriting(s) { s.items.sort(function (x, y) { return dateNum(y.date) - dateNum(x.date); }); }
 function applyLevel(L) {
   state.settings.level = L;
   state.sections.forEach(function (s) {
@@ -649,6 +668,8 @@ document.addEventListener('click', function (e) {
     else if (a === 'addrole') { state.sections[+b.getAttribute('data-si')].items[+b.getAttribute('data-ii')].roles.push({ title: '', date: '' }); }
     else if (a === 'delrole') { state.sections[+b.getAttribute('data-si')].items[+b.getAttribute('data-ii')].roles.splice(+b.getAttribute('data-ri'), 1); }
     else if (a === 'sortdate') { state.sections[+b.getAttribute('data-si')].items.sort(function (x, y) { return dateNum(y.date) - dateNum(x.date); }); }
+    else if (a === 'sortentries') { sortEntries(state.sections[+b.getAttribute('data-si')]); toast('Sorted by date ✓'); }
+    else if (a === 'sortall') { state.sections.forEach(function (s) { if (s.type === 'entries') sortEntries(s); else if (s.type === 'writing') sortWriting(s); }); toast('All sections sorted by date ✓'); }
     else if (a === 'showall' || a === 'hideall') { state.sections[+b.getAttribute('data-si')].items.forEach(function (x) { x.show = a === 'showall'; }); }
     else if (a === 'addcontact') { state.contacts.push({ id: uid('c'), label: '', value: '', href: '', show: true }); openCards.contacts = true; }
     else if (a === 'addsec') {
@@ -678,6 +699,16 @@ document.addEventListener('click', function (e) {
 /* settings that need custom handling on typing */
 edEl.addEventListener('input', function (e) {
   if (e.target.getAttribute('data-b') === 'settings.declCustom') { state.settings.declDate = e.target.value || 'auto'; }
+});
+
+edEl.addEventListener('change', function (e) {
+  var t = e.target, mv = t.getAttribute && t.getAttribute('data-move');
+  if (!mv || !t.value) return;
+  var ij = mv.split(',').map(Number), from = state.sections[ij[0]], to = state.sections[+t.value];
+  var it = from.items.splice(ij[1], 1)[0];
+  to.items.push(it); openCards[to.id] = true; openItems[it.id] = true;
+  toast('Moved to “' + to.title + '” (use Sort by date to place it in order)');
+  renderEditor(); touch();
 });
 
 /* ---------------- images ---------------- */
