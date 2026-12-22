@@ -222,6 +222,7 @@ input[type=range]{width:100%;margin-top:4px;accent-color:var(--brand)}
 <div class="menu" id="menu" hidden>
   <button data-m="export">⬆ Export my data (.json backup)</button>
   <button data-m="import">⬇ Import data file (.json)</button>
+  <button data-m="print">🖨 PDF with selectable text (print window)</button>
   <hr>
   <button data-m="help">❓ Help &amp; tips</button>
   <button data-m="reset" style="color:#B42318">↺ Reset everything to default</button>
@@ -1030,7 +1031,30 @@ function downloadWord() {
     });
   }).then(function (b) { downloadBlob(b, fname() + '.docx'); }).catch(function (e) { toast('Word export needs internet (library). ' + (e.message || '')); });
 }
-$('#b-pdf').addEventListener('click', printPDF);
+function loadLib(name, urls, test) {
+  if (test()) return Promise.resolve(); var i = 0;
+  return (function next() { return loadScript(urls[i]).then(function () { if (!test()) throw 0; }).catch(function () { if (++i < urls.length) return next(); throw new Error(name + ' library could not be loaded'); }); })();
+}
+function downloadPDF() {
+  toast('Preparing PDF…');
+  renderResume();
+  Promise.all([
+    loadLib('html2canvas', ['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', 'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'], function () { return window.html2canvas; }),
+    loadLib('jsPDF', ['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js', 'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'], function () { return window.jspdf; }),
+    document.fonts && document.fonts.ready
+  ]).then(function () {
+    var pages = [].slice.call(document.querySelectorAll('#pages .page')), pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), i = 0;
+    pdf.setProperties({ title: fname(), author: state.profile.name || '' });
+    return (function next() {
+      if (i >= pages.length) return;
+      toast('Rendering page ' + (i + 1) + ' of ' + pages.length + '…');
+      return window.html2canvas(pages[i], { scale: 3, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 1400,
+        onclone: function (d) { var p = d.getElementById('pages'); if (p) { p.style.transform = 'none'; } [].forEach.call(d.querySelectorAll('.page'), function (e) { e.style.boxShadow = 'none'; e.style.margin = '0'; }); } })
+        .then(function (c) { if (i) pdf.addPage('a4', 'portrait'); pdf.addImage(c.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); i++; return next(); });
+    })().then(function () { downloadBlob(pdf.output('blob'), fname() + '.pdf'); toast('PDF downloaded'); });
+  }).catch(function (e) { toast('Direct PDF needs internet (' + (e.message || 'error') + '). Opening print window instead…'); setTimeout(printPDF, 1200); });
+}
+$('#b-pdf').addEventListener('click', downloadPDF);
 $('#b-word').addEventListener('click', downloadWord);
 $('#b-more').addEventListener('click', function (e) { e.stopPropagation(); var m = $('#menu'); m.hidden = !m.hidden; });
 
@@ -1041,6 +1065,7 @@ function menuAction(a) {
     toast('Backup downloaded — keep this file private (do not upload to GitHub)');
   } else if (a === 'import') $('#f-import').click();
   else if (a === 'reset') { if (confirm('Reset everything to the default data of this page? Your local edits will be lost.')) { state = clone(DEFAULT); state.settings = Object.assign({}, DEFAULT.settings); save(); renderEditor(); renderResume(); } }
+  else if (a === 'print') printPDF();
   else if (a === 'help') showHelp();
 }
 $('#f-import').addEventListener('change', function (e) {
