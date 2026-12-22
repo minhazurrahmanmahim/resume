@@ -1040,7 +1040,7 @@ var BN = /[\u0980-\u09FF]/;
 function pdfFontFor(cs) {
   var fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(), w = parseInt(cs.fontWeight, 10) || 400, it = cs.fontStyle === 'italic';
   if (/^(Inter|Segoe|Helvetica|Arial|system-ui|-apple)/i.test(fam)) return w >= 700 ? { name: 'Inter', style: 'bold' } : w >= 600 ? { name: 'InterSemi', style: 'normal' } : { name: 'Inter', style: it ? 'italic' : 'normal' };
-  return { name: 'Tinos', style: (w >= 600 ? 'bold' : 'normal') + (it ? 'italic' : '') };
+  return { name: 'Tinos', style: w >= 600 ? (it ? 'bolditalic' : 'bold') : (it ? 'italic' : 'normal') };
 }
 function addPdfFonts(pdf) {
   var m = { 'Tinos-Regular': ['Tinos', 'normal'], 'Tinos-Bold': ['Tinos', 'bold'], 'Tinos-Italic': ['Tinos', 'italic'], 'Tinos-BoldItalic': ['Tinos', 'bolditalic'], 'Inter-Regular': ['Inter', 'normal'], 'Inter-Bold': ['Inter', 'bold'], 'Inter-Italic': ['Inter', 'italic'], 'Inter-SemiBold': ['InterSemi', 'normal'] };
@@ -1056,7 +1056,7 @@ function pageTextNodes(root) {
 function addRealText(pdf, page) {
   // real vector text (embedded fonts). Bangla stays in the raster (no shaping in PDF libs) with an invisible text layer on top.
   var pr = page.getBoundingClientRect(), k = 210 / pr.width, r = document.createRange(), cv = document.createElement('canvas').getContext('2d');
-  pageTextNodes(page).forEach(function (n) {
+  pageTextNodes(page).forEach(function (n) { try {
     var el = n.parentNode, cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none') return;
     var px = parseFloat(cs.fontSize), f = BN.test(n.nodeValue) ? null : pdfFontFor(cs), up = cs.textTransform === 'uppercase', ls = parseFloat(cs.letterSpacing) || 0;
@@ -1074,7 +1074,7 @@ function addRealText(pdf, page) {
       else { var L = lines[lines.length - 1]; if (L && Math.abs(L.top - q.top) < px * 0.5) L.t += ' ' + t; else lines.push({ top: q.top, left: q.left, bottom: q.bottom, h: q.height, t: t }); }
     }
     lines.forEach(function (L) { pdf.text(L.t + ' ', (L.left - pr.left) * k, (L.bottom - pr.top) * k - L.h * k * 0.22, { renderingMode: 'invisible' }); });
-  });
+  } catch (e) { console.error(e); } });
 }
 function downloadPDF() {
   toast('Preparing PDF…');
@@ -1084,19 +1084,18 @@ function downloadPDF() {
     loadLib('jsPDF', ['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js', 'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'], function () { return window.jspdf; }),
     document.fonts && document.fonts.ready
   ]).then(function () {
-    var pages = [].slice.call(document.querySelectorAll('#pages .page')), pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), i = 0;
+    var host = document.createElement('div'); host.id = 'expPages'; host.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;transform:none'; host.innerHTML = document.getElementById('pages').innerHTML; document.body.appendChild(host);
+    var pages = [].slice.call(host.querySelectorAll('.page')), pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), i = 0;
     pdf.setProperties({ title: fname(), author: state.profile.name || '' });
     addPdfFonts(pdf);
-    var pEl = document.getElementById('pages'), oldT = pEl.style.transform; pEl.style.transform = 'none';
-    function restore() { pEl.style.transform = oldT; }
+    function restore() { host.remove(); }
     return (function next() {
       if (i >= pages.length) return;
       toast('Rendering page ' + (i + 1) + ' of ' + pages.length + '…');
       var pg = pages[i], idx = i, mark = pageTextNodes(pg).filter(function (n) { return !BN.test(n.nodeValue) && pdfFontFor(getComputedStyle(n.parentNode)); });
       return window.html2canvas(pg, { scale: 3, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 1400,
         onclone: function (d) {
-          var p = d.getElementById('pages'); if (p) p.style.transform = 'none';
-          var cp = d.querySelectorAll('#pages .page')[idx]; cp.style.boxShadow = 'none'; cp.style.margin = '0';
+          var cp = d.querySelectorAll('#expPages .page')[idx]; cp.style.boxShadow = 'none'; cp.style.margin = '0';
           var set = {}; mark.forEach(function (n) { set[n.nodeValue] = 1; });
           // hide vector-drawn text in the raster layer: wrap each plain-Latin text node in a transparent span
           var w = d.createTreeWalker(cp, NodeFilter.SHOW_TEXT, null), list = [], x;
